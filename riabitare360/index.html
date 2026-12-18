@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riabitare 360</title>
+<meta name="claude:search" content="Sito web di una ditta di serramenti, bioedilizia e soluzioni energetiche in Piemonte nord, Valle d'Aosta e Liguria. Presenta servizi come case in legno, ristrutturazioni chiavi in mano, impianti, fotovoltaico, riscaldamento a infrarossi e risoluzione muffe, con zone servite e contatti. Pagina vetrina in arancio e grigio con illustrazione di una casa in legno.">
+<meta name="description" content="Riabitare 360: serramenti, bioedilizia a secco, case in legno, ristrutturazioni chiavi in mano e soluzioni energetiche in Piemonte nord, Valle d'Aosta e Liguria. Sede a Montalto Dora (TO).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c1b1a);--ink:light-dark(#2b2b2c,#f1eeea);--mute:light-dark(#5d5e60,#b9b4ad);
+--or:#ec7a22;--orl:light-dark(#fbd29a,#5a3a1c);--gr:light-dark(#6d6e70,#2a2928);--grd:light-dark(#3f4042,#121110);
+--panel:light-dark(#f6f3ef,#252322);--line:light-dark(#e3ddd5,#3a3735)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+
+header{position:sticky;top:0;z-index:5;background:#fff;color:#3f4042;border-bottom:1px solid #eee;padding:10px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
+header img{height:54px;width:auto}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap;font-weight:600}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--or)}
+.cta{display:inline-block;background:var(--or);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:4px;border:2px solid var(--or)}
+.cta.ghost{background:transparent;color:inherit;border-color:currentColor}
+.cta:hover{filter:brightness(1.08)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+.hero{background:var(--grd);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#e4e1dd;font-size:19px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero svg{width:100%;height:auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.tags li{background:var(--or);color:#fff;font-weight:600;padding:4px 12px;border-radius:3px;font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:28px}
+.svc article{background:var(--bg);padding:26px 24px}
+.svc svg{width:44px;height:44px;margin-bottom:12px}
+.svc p{color:var(--mute);margin:0}
+
+.wood{background:var(--or);color:#fff}
+.wood .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.14);padding:12px 16px;border-radius:4px}
+.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--or);font:700 20px "Barlow Condensed",sans-serif}
+@media(max-width:820px){.wood .in{grid-template-columns:1fr}}
+
+.zone .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.zone svg{width:100%;height:auto;max-width:520px}
+.zlist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.zlist li{border-left:6px solid var(--or);background:var(--panel);padding:12px 16px;font-weight:600;font-size:19px}
+.zlist small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+@media(max-width:820px){.zone .in{grid-template-columns:1fr}}
+
+.why{background:var(--panel)}
+.why .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:20px}
+.why h3{color:var(--or)}
+.why p{color:var(--mute);margin:0}
+
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+dl{margin:0;display:grid;gap:14px}
+dt{font-weight:600;color:var(--mute);font-size:15px}dd{margin:0;font-size:19px}
+form{display:grid;gap:14px;background:var(--panel);padding:clamp(20px,3vw,32px);border-radius:6px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:16px Barlow,sans-serif;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:120px;resize:vertical}
+button{font:600 17px Barlow,sans-serif;background:var(--or);color:#fff;border:0;border-radius:4px;padding:14px;cursor:pointer;min-height:48px}
+#ok{display:none;color:var(--or);font-weight:600;margin:0}
+.note{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:820px){.contact .in{grid-template-columns:1fr}}
+
+footer{background:var(--grd);color:#d9d6d2;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a href="#top" aria-label="Riabitare 360, torna all'inizio"><img src="logo.png" alt="Riabitare 360 – Serramenti, Bioedilizia, Soluzioni energetiche" width="156" height="54"></a>
+    <nav aria-label="Menu principale">
+      <a href="#servizi">Servizi</a>
+      <a href="#case-legno">Case in legno</a>
+      <a href="#zone">Zone</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div>
+    <ul class="tags"><li>Serramenti</li><li>Bioedilizia</li><li>Soluzioni energetiche</li></ul>
+    <h1>La cura della tua casa, a 360 gradi</h1>
+    <p>Bioedilizia a secco, case in legno e ristrutturazioni chiavi in mano: dagli impianti elettrici e idraulici al fotovoltaico, dal riscaldamento a infrarossi alla risoluzione delle muffe. Un solo interlocutore per tutto ciò che riguarda la tua casa.</p>
+    <p>Lavoriamo in Piemonte nord, Valle d'Aosta e Liguria.</p>
+    <div class="btns">
+      <a class="cta" href="#contatti">Richiedi un sopralluogo</a>
+      <a class="cta ghost" href="#servizi">Scopri i servizi</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 600 440" role="img" aria-label="Illustrazione di una casa in legno con grandi serramenti e pannelli fotovoltaici sul tetto, tra le montagne">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4c4f"/><stop offset="1" stop-color="#fbd29a"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7c2"/><stop offset="1" stop-color="#f3a35a"/></linearGradient>
+      <linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5a7a"/><stop offset="1" stop-color="#1d2d40"/></linearGradient>
+      <clipPath id="frame"><rect x="0" y="0" width="600" height="440" rx="6"/></clipPath>
+    </defs>
+    <g clip-path="url(#frame)">
+      <rect width="600" height="440" fill="url(#sky)"/>
+      <circle cx="470" cy="120" r="46" fill="#fff3dc" opacity=".9"/>
+      <path d="M0 300 L90 170 L150 230 L240 120 L330 240 L400 180 L500 260 L600 190 L600 440 L0 440Z" fill="#8a8b8e" opacity=".55"/>
+      <path d="M240 120 L272 163 L255 158 L240 172 L224 160 L210 168Z" fill="#fff" opacity=".8"/>
+      <path d="M0 340 L120 250 L210 310 L320 230 L430 300 L520 260 L600 300 L600 440 L0 440Z" fill="#5f6063" opacity=".8"/>
+      <rect y="372" width="600" height="68" fill="#4a5a3a"/>
+      <rect y="372" width="600" height="8" fill="#5d7147"/>
+      <!-- casa -->
+      <polygon points="150,382 150,232 300,142 450,232 450,382" fill="#c98a4b"/>
+      <polygon points="300,142 450,232 450,382 300,382" fill="#b2733a"/>
+      <g stroke="#9a6230" stroke-width="2" opacity=".6">
+        <line x1="150" y1="262" x2="450" y2="262"/><line x1="150" y1="292" x2="450" y2="292"/>
+        <line x1="150" y1="322" x2="450" y2="322"/><line x1="150" y1="352" x2="450" y2="352"/>
+      </g>
+      <polygon points="124,240 300,130 476,240 462,250 300,150 138,250" fill="#3f4042"/>
+      <!-- fotovoltaico -->
+      <polygon points="318,166 430,236 410,248 300,180" fill="url(#pv)" stroke="#cfd6de" stroke-width="2"/>
+      <g stroke="#cfd6de" stroke-width="1.2" opacity=".8">
+        <line x1="337" y1="178" x2="319" y2="192"/><line x1="356" y1="190" x2="338" y2="204"/>
+        <line x1="375" y1="202" x2="357" y2="216"/><line x1="394" y1="214" x2="376" y2="228"/>
+        <line x1="413" y1="226" x2="395" y2="240"/><line x1="309" y1="173" x2="420" y2="242"/>
+      </g>
+      <!-- serramenti -->
+      <rect x="180" y="250" width="92" height="132" fill="#ec7a22"/>
+      <rect x="190" y="260" width="72" height="122" fill="url(#glass)"/>
+      <line x1="226" y1="260" x2="226" y2="382" stroke="#ec7a22" stroke-width="6"/>
+      <rect x="320" y="262" width="100" height="72" fill="#ec7a22"/>
+      <rect x="330" y="272" width="80" height="52" fill="url(#glass)"/>
+      <line x1="370" y1="272" x2="370" y2="324" stroke="#ec7a22" stroke-width="5"/>
+      <rect x="276" y="186" width="48" height="40" fill="#ec7a22"/>
+      <rect x="283" y="193" width="34" height="26" fill="url(#glass)"/>
+      <rect x="140" y="380" width="320" height="8" fill="#3f4042"/>
+      <!-- albero -->
+      <rect x="506" y="320" width="10" height="58" fill="#5a3d22"/>
+      <path d="M511 250 L548 340 L474 340Z" fill="#3e5a2e"/>
+      <path d="M511 250 L548 340 L511 340Z" fill="#33492a"/>
+      <!-- etichette -->
+      <g font-family="Barlow, sans-serif" font-size="15" font-weight="600" fill="#fff">
+        <text x="440" y="176">Fotovoltaico</text>
+        <line x1="436" y1="181" x2="396" y2="214" stroke="#fff" stroke-width="1.5"/>
+        <text x="20" y="232">Serramenti</text>
+        <line x1="100" y1="236" x2="184" y2="282" stroke="#fff" stroke-width="1.5"/>
+        <text x="20" y="420">Casa in legno a secco</text>
+      </g>
+    </g>
+  </svg>
+</section>
+
+<section class="band" id="servizi">
+  <div class="in">
+    <h2>Cosa facciamo</h2>
+    <p>Seguiamo ogni lavoro dal progetto alla consegna, coordinando tutte le lavorazioni con le nostre squadre.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band wood" id="case-legno">
+  <div class="in">
+    <div>
+      <h2>Case in legno, dal progetto alla realizzazione</h2>
+      <p>Costruiamo case in legno con la tecnica della bioedilizia a secco: tempi di cantiere rapidi, ottimo isolamento termico e acustico, materiali naturali e sani per chi ci vive.</p>
+      <p>Un unico referente segue tutto il percorso, così sai sempre a chi rivolgerti.</p>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Sopralluogo e ascolto</strong><br>Capiamo esigenze, terreno e budget.</span></li>
+      <li><b>2</b><span><strong>Progetto</strong><br>Progettazione della casa e degli impianti.</span></li>
+      <li><b>3</b><span><strong>Costruzione a secco</strong><br>Struttura in legno, isolamento e serramenti.</span></li>
+      <li><b>4</b><span><strong>Impianti e finiture</strong><br>Elettrico, idraulico, fotovoltaico, riscaldamento.</span></li>
+      <li><b>5</b><span><strong>Consegna chiavi in mano</strong><br>Casa pronta da abitare.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band zone" id="zone">
+  <div class="in">
+    <div>
+      <h2>Dove lavoriamo</h2>
+      <p>Dalla nostra sede di Montalto Dora raggiungiamo i cantieri in tre regioni.</p>
+      <ul class="zlist">
+        <li>Piemonte nord<small>Canavese, Eporediese, Biellese, Torinese e Alto Piemonte</small></li>
+        <li>Valle d'Aosta<small>Tutta la regione</small></li>
+        <li>Liguria<small>Tutta la regione</small></li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 400 360" role="img" aria-label="Schema delle zone servite: Valle d'Aosta, Piemonte nord e Liguria, con la sede a Montalto Dora">
+      <g font-family="Barlow, sans-serif" font-weight="600">
+        <path d="M40 70 L120 40 L170 70 L160 120 L90 130 L45 110Z" fill="#ec7a22"/>
+        <text x="64" y="92" font-size="17" fill="#fff">Valle d'Aosta</text>
+        <path d="M170 70 L260 30 L330 60 L340 150 L280 190 L190 180 L160 120Z" fill="#ec7a22" opacity=".8"/>
+        <text x="220" y="112" font-size="17" fill="#fff">Piemonte nord</text>
+        <path d="M90 130 L160 120 L190 180 L280 190 L300 240 L200 250 L120 230Z" fill="var(--line)"/>
+        <text x="160" y="222" font-size="15" fill="var(--mute)">Piemonte sud</text>
+        <path d="M120 230 L200 250 L300 240 L370 280 L360 300 L280 280 L180 300 L90 330 L80 300Z" fill="#6d6e70"/>
+        <text x="190" y="290" font-size="17" fill="#fff">Liguria</text>
+        <circle cx="178" cy="112" r="9" fill="#fff" stroke="#3f4042" stroke-width="4"/>
+        <text x="194" y="140" font-size="14" fill="var(--ink)">Sede: Montalto Dora</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="in">
+    <h2>Perché scegliere Riabitare 360</h2>
+    <div class="grid">
+      <div><h3>Un solo referente</h3><p>Serramenti, muratura a secco, impianti e finiture coordinati da noi: niente rimbalzi tra ditte diverse.</p></div>
+      <div><h3>Casa sana</h3><p>Materiali naturali, risoluzione delle muffe alla radice e riscaldamento a infrarossi lontano per un comfort senza polveri.</p></div>
+      <div><h3>Meno consumi</h3><p>Serramenti isolanti, fotovoltaico e impianti efficienti per abbassare le bollette.</p></div>
+      <div><h3>Chiavi in mano</h3><p>Dal sopralluogo alla consegna seguiamo tutto noi, con un preventivo chiaro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contatti">
+  <div class="in">
+    <div>
+      <h2>Contattaci</h2>
+      <p>Raccontaci il tuo progetto: ti ricontattiamo per fissare un sopralluogo gratuito.</p>
+      <dl>
+        <div><dt>Sede legale</dt><dd>Via Aosta 81/D<br>10016 Montalto Dora (TO)<br><a href="https://www.google.com/maps/search/?api=1&query=Via+Aosta+81+Montalto+Dora" target="_blank" rel="noopener">Apri in Google Maps</a></dd></div>
+        <div><dt>Telefono</dt><dd>da inserire</dd></div>
+        <div><dt>Email</dt><dd>da inserire</dd></div>
+        <div><dt>Partita IVA</dt><dd>13214940010</dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <label>Nome e cognome<input id="nome" name="nome" autocomplete="name" required></label>
+      <label>Telefono o email<input id="recapito" name="recapito" required></label>
+      <label>Comune del lavoro<input id="comune" name="comune"></label>
+      <label>Di cosa hai bisogno?
+        <select id="tipo" name="tipo">
+          <option>Serramenti</option><option>Casa in legno</option><option>Ristrutturazione chiavi in mano</option>
+          <option>Fotovoltaico</option><option>Riscaldamento a infrarossi</option><option>Risoluzione muffe</option>
+          <option>Impianto elettrico o idraulico</option><option>Altro</option>
+        </select>
+      </label>
+      <label>Messaggio<textarea id="msg" name="msg"></textarea></label>
+      <button type="submit">Invia la richiesta</button>
+      <p id="ok" role="status">Grazie! Questa è un'anteprima: il modulo verrà collegato all'email della ditta.</p>
+      <p class="note">Telefono, email e invio del modulo saranno completati alla pubblicazione del sito.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <p><strong>Riabitare 360</strong> · Serramenti, Bioedilizia, Soluzioni energetiche</p>
+    <p>Via Aosta 81/D, Montalto Dora (TO) · P.IVA 13214940010</p>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+win:'<rect x="6" y="4" width="32" height="36" rx="2" fill="none" stroke="#ec7a22" stroke-width="3"/><line x1="22" y1="4" x2="22" y2="40" stroke="#ec7a22" stroke-width="3"/><line x1="6" y1="22" x2="38" y2="22" stroke="#6d6e70" stroke-width="3"/>',
+house:'<path d="M4 22 L22 6 L40 22" fill="none" stroke="#ec7a22" stroke-width="3"/><rect x="9" y="20" width="26" height="20" fill="none" stroke="#6d6e70" stroke-width="3"/><line x1="9" y1="27" x2="35" y2="27" stroke="#6d6e70" stroke-width="2"/><line x1="9" y1="33" x2="35" y2="33" stroke="#6d6e70" stroke-width="2"/>',
+key:'<circle cx="14" cy="22" r="8" fill="none" stroke="#ec7a22" stroke-width="3"/><path d="M22 22 H40 M34 22 V30 M28 22 V28" fill="none" stroke="#6d6e70" stroke-width="3"/>',
+bolt:'<path d="M25 4 L10 25 H21 L18 40 L34 18 H23Z" fill="none" stroke="#ec7a22" stroke-width="3" stroke-linejoin="round"/>',
+drop:'<path d="M22 5 C30 16 35 22 35 29 A13 13 0 0 1 9 29 C9 22 14 16 22 5Z" fill="none" stroke="#ec7a22" stroke-width="3"/><path d="M15 30 A7 7 0 0 0 22 36" fill="none" stroke="#6d6e70" stroke-width="2"/>',
+sun:'<circle cx="22" cy="14" r="6" fill="none" stroke="#ec7a22" stroke-width="3"/><path d="M6 40 L12 26 H36 L42 40Z" fill="none" stroke="#6d6e70" stroke-width="3"/><line x1="24" y1="26" x2="24" y2="40" stroke="#6d6e70" stroke-width="2"/><line x1="9" y1="33" x2="39" y2="33" stroke="#6d6e70" stroke-width="2"/>',
+heat:'<path d="M10 38 C4 30 16 26 10 18 C6 12 12 8 12 4 M22 38 C16 30 28 26 22 18 C18 12 24 8 24 4 M34 38 C28 30 40 26 34 18 C30 12 36 8 36 4" fill="none" stroke="#ec7a22" stroke-width="3"/>',
+mold:'<rect x="6" y="6" width="32" height="32" fill="none" stroke="#6d6e70" stroke-width="3"/><circle cx="16" cy="18" r="3" fill="#6d6e70"/><circle cx="27" cy="26" r="4" fill="#6d6e70"/><path d="M8 40 L40 8" stroke="#ec7a22" stroke-width="4"/>',
+care:'<path d="M22 38 C8 28 4 20 4 14 A9 9 0 0 1 22 10 A9 9 0 0 1 40 14 C40 20 36 28 22 38Z" fill="none" stroke="#ec7a22" stroke-width="3"/>'
+};
+const S=[
+['win','Serramenti','Finestre, porte e portoncini ad alto isolamento, con posa a regola d\'arte.'],
+['house','Bioedilizia a secco','Costruzioni e ampliamenti con materiali naturali, cantieri veloci e puliti.'],
+['key','Ristrutturazioni chiavi in mano','Gestiamo tutto il cantiere, dalle demolizioni alle finiture.'],
+['bolt','Impianti elettrici','Impianti nuovi e rifacimenti a norma, per case e locali.'],
+['drop','Impianti idraulici','Bagni, cucine e reti idrauliche complete.'],
+['sun','Fotovoltaico','Impianti fotovoltaici per produrre energia e tagliare le bollette.'],
+['heat','Riscaldamento a infrarossi lontano','Calore uniforme e salubre, senza movimento di polveri.'],
+['mold','Risoluzione muffe','Individuiamo le cause dell\'umidità e risolviamo le muffe alla radice.'],
+['care','Cura della casa','Manutenzioni e piccoli interventi: tutto ciò che serve alla tua casa.']
+];
+document.getElementById('svc').innerHTML=S.map(([i,t,d])=>`<article><svg viewBox="0 0 44 44" aria-hidden="true">${I[i]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';f.reset();});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
