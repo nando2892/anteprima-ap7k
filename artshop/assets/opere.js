@@ -52,6 +52,25 @@ window.OPERE = [
     accordo: [174.61, 261.63, 329.63, 440.0]
   },
   {
+    id: "la-danzatrice",
+    titolo: "La danzatrice",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
+    stato: "disponibile",
+    img: "assets/opere/la-danzatrice.jpg",
+    umore: ["grazia", "movimento", "equilibrio"],
+    sentire:
+      "Un corpo che si piega all'indietro e si chiude in un cerchio perfetto, le braccia sopra la testa. Il fondo è nero, lucido, e la figura è fatta di tasselli di azzurro, rosa e grigio, come luce di scena sulla pelle. È il momento esatto in cui il movimento si ferma, un attimo prima di ricominciare.",
+    guida: [
+      "Segui la curva della schiena, dall'alto in basso.",
+      "Le braccia chiudono il cerchio sopra la testa.",
+      "Il nero intorno è il palco vuoto.",
+      "Trattieni il respiro, come lei.",
+      "E adesso lascialo andare, piano."
+    ],
+    accordo: [146.83, 220.0, 293.66, 440.0]
+  },
+  {
     id: "festa-rossa",
     titolo: "Festa rossa",
     anno: null, misure: null, prezzo: null,
@@ -88,6 +107,25 @@ window.OPERE = [
       "Lasciala pensare. Anche tu, pensa."
     ],
     accordo: [164.81, 246.94, 329.63, 392.0]
+  },
+  {
+    id: "giardino-di-vetro",
+    titolo: "Giardino di vetro",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Tecnica mista su carta",
+    stato: "disponibile",
+    img: "assets/opere/giardino-di-vetro.jpg",
+    umore: ["primavera", "ordine", "luce"],
+    sentire:
+      "Fiori e foglie lunghe che crescono dentro una vetrata di triangoli colorati. Ogni spazio è chiuso da una linea nera, come il piombo delle finestre delle chiese, e la luce sembra passarci attraverso. È un giardino ordinato e gioioso, un pezzo di primavera che resta acceso tutto l'anno.",
+    guida: [
+      "Trova i boccioli che si chiudono come campane.",
+      "Ora segui le foglie: salgono tutte verso la luce.",
+      "Dietro, i triangoli sono vetri colorati.",
+      "Immagina il sole che li attraversa.",
+      "È primavera, anche oggi."
+    ],
+    accordo: [196.0, 246.94, 329.63, 392.0]
   },
   {
     id: "il-grido",
@@ -221,6 +259,63 @@ window.OPERE = [
       "E tu, come ti vedi?"
     ],
     accordo: [146.83, 196.0, 246.94, 293.66]
+  },
+  {
+    id: "donna-in-arancio",
+    titolo: "Donna in arancio",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Tecnica mista su cartone",
+    stato: "disponibile",
+    img: "assets/opere/donna-in-arancio.jpg",
+    umore: ["carattere", "ironia", "energia"],
+    sentire:
+      "Un ritratto pieno di carattere: i capelli sono un'esplosione di segni arancio e blu, il viso è diviso in luce e ombra come una maschera, la bocca rosa sorride appena. Sotto c'è un colletto rosso che sembra muoversi al vento. È una donna che sa chi è, e non ha bisogno di dirlo.",
+    guida: [
+      "Guarda i capelli: sembrano fuochi d'artificio.",
+      "Il viso è metà luce, metà ombra.",
+      "Un occhio verde, uno scuro. Due umori diversi.",
+      "Il sorriso è appena accennato.",
+      "Lei sa qualcosa. Tu no. Ancora."
+    ],
+    accordo: [174.61, 220.0, 293.66, 349.23]
+  },
+  {
+    id: "oro-e-cenere",
+    titolo: "Oro e cenere",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico materico su tela",
+    stato: "disponibile",
+    img: "assets/opere/oro-e-cenere.jpg",
+    umore: ["materia", "contrasto", "rinascita"],
+    sentire:
+      "Il colore qui è spesso, quasi scultura: sopra un oro acceso che ribolle come una fiamma, sotto una massa grigia e argento, la cenere, con qualche lampo di rosso ancora vivo. È il fuoco e quello che lascia. Ma anche il contrario: dalla cenere qualcosa torna a brillare.",
+    guida: [
+      "Guarda lo spessore del colore. Si potrebbe toccare.",
+      "Sopra brucia l'oro. Sotto riposa la cenere.",
+      "Cerca i lampi rossi nel grigio: sono braci.",
+      "Da quello che sembra spento, qualcosa riparte.",
+      "Respira il calore."
+    ],
+    accordo: [110.0, 164.81, 220.0, 329.63]
+  },
+  {
+    id: "vento-rosso",
+    titolo: "Vento rosso",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
+    stato: "disponibile",
+    img: "assets/opere/vento-rosso.jpg",
+    umore: ["passione", "profilo", "movimento"],
+    sentire:
+      "Un volto di profilo, pallido, con le labbra rosse, avvolto da capelli che sono gesti larghi di rosso e bianco, come se un vento forte li portasse via. Il colore è steso veloce, senza ripensamenti. È un quadro intenso e romantico, che parla di passione e di chi va controvento.",
+    guida: [
+      "Trova il profilo, a destra: occhio, naso, labbra rosse.",
+      "I capelli si alzano. C'è vento.",
+      "Le pennellate sono veloci, senza pentimenti.",
+      "Senti il rosso? È calore, è passione.",
+      "Vai controvento anche tu."
+    ],
+    accordo: [130.81, 196.0, 261.63, 311.13]
   }
 ];
 
