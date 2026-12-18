@@ -2,182 +2,225 @@
   ART SHOP — ELENCO DELLE OPERE
   ---------------------------------------------------------------
   Per aggiungere o cambiare un quadro modifica solo questo file.
-  - img:      percorso della foto (metti le foto in assets/opere/)
+  - img:      percorso della foto (in assets/opere/)
+  - anno, misure: lascia null se non li conosci (non vengono mostrati)
   - prezzo:   numero in euro (es. 850) oppure null per "Prezzo su richiesta"
   - stato:    "disponibile" oppure "venduto"
   - sentire:  il testo "cosa dovresti sentire" mostrato nella scheda
   - guida:    le frasi che compaiono una alla volta in "Ascolta il quadro"
-  - accordo:  le note (in Hz) del suono di sottofondo di "Ascolta il quadro"
+  - accordo:  le note (in Hz) della musica di "Ascolta il quadro"
 
-  ATTENZIONE: le opere qui sotto sono ESEMPI generati per l'anteprima.
-  Vanno sostituite con le foto e i dati veri dei quadri di Alessandro.
+  Titoli, tecniche e descrizioni sono proposte da far confermare ad Alessandro.
 */
 window.OPERE = [
   {
-    id: "marea-di-settembre",
-    titolo: "Marea di settembre",
-    anno: 2025,
+    id: "criniera",
+    titolo: "Criniera",
+    anno: null, misure: null, prezzo: null,
     tecnica: "Acrilico su tela",
-    misure: "80 × 100 cm",
-    prezzo: 950,
     stato: "disponibile",
-    img: "assets/opere/marea-di-settembre.jpg",
-    umore: ["inquietudine", "ritorno", "salsedine"],
+    img: "assets/opere/criniera.jpg",
+    umore: ["forza", "libertà", "colore puro"],
     sentire:
-      "È il mare quando l'estate se ne va e non è ancora inverno. Il blu non sta fermo: tira verso destra, come un'onda che si ritira e si porta via qualcosa. Il rosso sotto è quello che resta della stagione calda, un ricordo che non si lascia lavare.",
+      "Un cavallo che non sta fermo nemmeno dentro la tela. La criniera esplode in petali di colore, come fiamme o piume, e ogni campitura è chiusa da una linea netta, come una vetrata. Guardalo da lontano e vedrai l'animale; avvicinati e diventa una festa di forme che si rincorrono. È l'energia di quando si ricomincia.",
     guida: [
-      "Lascia che l'occhio entri dall'angolo in basso.",
-      "Segui il blu. Non fermarti: lui non si ferma.",
-      "Adesso cerca il rosso, nascosto sotto la corrente.",
-      "Quello che resta, dopo che l'onda è passata.",
-      "Respira con il quadro: dentro, fuori. Come la marea."
+      "Cerca prima l'occhio del cavallo. È lì, al centro, verde.",
+      "Ora lascia che lo sguardo salga lungo la criniera.",
+      "Ogni piuma è un colore diverso. Nessuna è uguale.",
+      "Senti il movimento? Il quadro galoppa.",
+      "Respira. La forza può essere anche gioia."
     ],
-    accordo: [146.83, 220.0, 277.18, 329.63]
+    accordo: [196.0, 293.66, 392.0, 493.88]
   },
   {
-    id: "campo-di-grano",
-    titolo: "Campo, ore diciotto",
-    anno: 2025,
-    tecnica: "Olio su tela",
-    misure: "100 × 80 cm",
-    prezzo: 1200,
-    stato: "disponibile",
-    img: "assets/opere/campo-di-grano.jpg",
-    umore: ["calore", "attesa", "campagna marchigiana"],
-    sentire:
-      "Le colline intorno a Jesi alle sei di sera di luglio. Il sole non tramonta ancora: si appoggia. Il campo davanti è fatto di pennellate corte, veloci, come il vento sulle spighe. È un quadro che sa di caldo e di cicale.",
-    guida: [
-      "Guarda prima il sole. Solo lui.",
-      "Ora scendi piano verso la linea verde.",
-      "Sotto, il campo si muove. Senti il vento?",
-      "È l'ora in cui la giornata rallenta.",
-      "Resta qui ancora un momento."
-    ],
-    accordo: [196.0, 246.94, 293.66, 392.0]
-  },
-  {
-    id: "stanza-rossa",
-    titolo: "Stanza rossa",
-    anno: 2024,
-    tecnica: "Acrilico e pigmenti su tela",
-    misure: "80 × 100 cm",
-    prezzo: 1400,
-    stato: "disponibile",
-    img: "assets/opere/stanza-rossa.jpg",
-    umore: ["intimità", "fuoco", "presenza"],
-    sentire:
-      "Tre fasce di colore una sopra l'altra, come tre stanze di una casa. Il rosso scuro in alto pesa, protegge. L'arancio al centro è una porta socchiusa. La luce chiara in basso è il pavimento caldo dove ti siedi quando torni a casa.",
-    guida: [
-      "Avvicinati. Più di così.",
-      "Lascia che il rosso riempia tutto quello che vedi.",
-      "Cerca il bordo tra le fasce: non è mai dritto.",
-      "Lì, in quel tremolio, c'è la mano del pittore.",
-      "Chiudi gli occhi. Il colore resta."
-    ],
-    accordo: [110.0, 164.81, 220.0, 261.63]
-  },
-  {
-    id: "respiro",
-    titolo: "Respiro",
-    anno: 2026,
+    id: "tre-voci",
+    titolo: "Tre voci",
+    anno: null, misure: null, prezzo: null,
     tecnica: "Acrilico su tela",
-    misure: "90 × 90 cm",
-    prezzo: 780,
     stato: "disponibile",
-    img: "assets/opere/respiro.jpg",
-    umore: ["leggerezza", "gesto", "libertà"],
+    img: "assets/opere/tre-voci.jpg",
+    umore: ["dialogo", "intimità", "memoria"],
     sentire:
-      "Pochi gesti su tanto spazio bianco. Ogni pennellata è un respiro fatto di getto, senza correggere. È un quadro che lascia posto: a te, ai tuoi pensieri, alla parete dove lo appenderai.",
+      "Tre profili si sovrappongono e quasi si fondono: le labbra di uno diventano la guancia dell'altro. Sono tre persone, o forse la stessa in tre momenti della vita. Il verde acido e il rosa caldo litigano e fanno pace. È un quadro sul parlarsi, sull'ascoltarsi, su quanto siamo fatti anche degli altri.",
     guida: [
-      "Prima guarda il bianco. È parte del quadro.",
-      "Ora segui la linea nera da sinistra.",
-      "Incontra il blu: è lì che il gesto si aggroviglia.",
-      "Poi si scioglie, e torna leggero.",
-      "Inspira. Espira. Così è stato dipinto."
+      "Conta i volti. Sono tre? O di più?",
+      "Segui il profilo da sinistra: fronte, naso, labbra.",
+      "Dove finisce un viso, comincia l'altro.",
+      "Pensa a una voce che porti sempre con te.",
+      "Ecco. Adesso sono quattro."
     ],
-    accordo: [261.63, 329.63, 392.0, 493.88]
+    accordo: [174.61, 261.63, 329.63, 440.0]
   },
   {
-    id: "notte-a-jesi",
-    titolo: "Notte a Jesi",
-    anno: 2025,
-    tecnica: "Olio su tela",
-    misure: "80 × 100 cm",
-    prezzo: null,
+    id: "festa-rossa",
+    titolo: "Festa rossa",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
     stato: "disponibile",
-    img: "assets/opere/notte-a-jesi.jpg",
-    umore: ["sogno", "città", "luci lontane"],
+    img: "assets/opere/festa-rossa.jpg",
+    umore: ["euforia", "musica", "ritmo"],
     sentire:
-      "Il cielo sopra le mura quando i lampioni si accendono. Il viola gira su se stesso come i pensieri prima di dormire, e qua e là si accendono i gialli: finestre, stelle, qualcuno ancora sveglio.",
+      "Rosso su blu notte, e dentro mille piccoli occhi d'oro che ti guardano. Forme che sembrano pesci, maschere, strumenti, coriandoli. Non cercare una storia: è un quadro da sentire come un ritmo di tamburi, una festa di paese che va avanti fino a tardi.",
     guida: [
-      "Abbassa le luci della stanza, se puoi.",
-      "Lascia girare l'occhio dentro il viola.",
-      "Conta le luci gialle. Una, due, tre…",
-      "Ognuna è qualcuno ancora sveglio, in città.",
+      "Lascia che il rosso ti arrivi addosso.",
+      "Adesso cerca gli occhi dorati. Sono tanti.",
+      "Ognuno ti guarda da un punto diverso.",
+      "Senti il ritmo? Rosso, blu, rosso, oro.",
+      "La festa continua anche quando chiudi gli occhi."
+    ],
+    accordo: [146.83, 220.0, 293.66, 369.99]
+  },
+  {
+    id: "ritratto-in-verde",
+    titolo: "Ritratto in verde",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
+    stato: "disponibile",
+    img: "assets/opere/ritratto-in-verde.jpg",
+    umore: ["malinconia", "eleganza", "silenzio"],
+    sentire:
+      "Un volto di donna costruito per piani, come una casa fatta di luce. Un occhio guarda te, l'altro guarda altrove: è il modo in cui ci sentiamo spesso, presenti e lontani insieme. Il verde avvolge tutto come un velo, e l'arancio del viso è l'unico punto caldo. Una malinconia gentile, che non pesa.",
+    guida: [
+      "Guarda gli occhi. Prima il sinistro, poi il destro.",
+      "Non guardano nello stesso posto.",
+      "Uno è qui con te. L'altro sta sognando.",
+      "Segui il velo verde intorno al viso.",
+      "Lasciala pensare. Anche tu, pensa."
+    ],
+    accordo: [164.81, 246.94, 329.63, 392.0]
+  },
+  {
+    id: "il-grido",
+    titolo: "Il grido",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico materico su tela",
+    stato: "disponibile",
+    img: "assets/opere/il-grido.jpg",
+    umore: ["liberazione", "materia", "verità"],
+    sentire:
+      "Un volto che emerge dalla materia e apre la bocca. Il colore qui è spesso, steso a dita e a spatola, e intorno al viso si muovono segni blu e rossi come pensieri che non stanno zitti. Non è un quadro che fa paura: è il momento in cui finalmente si butta fuori tutto, e dopo si respira meglio.",
+    guida: [
+      "Guarda la bocca, al centro. Si sta aprendo.",
+      "Intorno, i segni blu si agitano come pensieri.",
+      "Il colore è spesso. Si potrebbe toccare.",
+      "Adesso fai un respiro profondo. Più profondo.",
+      "E lascia andare."
+    ],
+    accordo: [110.0, 164.81, 220.0, 277.18]
+  },
+  {
+    id: "notturno-blu",
+    titolo: "Notturno blu",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
+    stato: "disponibile",
+    img: "assets/opere/notturno-blu.jpg",
+    umore: ["notte", "vento", "sogno"],
+    sentire:
+      "Grandi gesti circolari, fatti con tutto il braccio, girano nel buio come il vento di notte. L'azzurro accende i vortici come luce di luna sull'acqua. È un quadro che si guarda in silenzio, magari con la luce bassa: ti porta in quel momento sospeso prima di addormentarti.",
+    guida: [
+      "Abbassa le luci, se puoi.",
+      "Segui un vortice con lo sguardo. Gira con lui.",
+      "L'azzurro è la luce. Il nero è il silenzio.",
+      "Rallenta il respiro come rallenta il gesto.",
       "Buonanotte."
     ],
-    accordo: [123.47, 185.0, 246.94, 311.13]
+    accordo: [123.47, 185.0, 246.94, 293.66]
   },
   {
-    id: "verde-silenzio",
-    titolo: "Verde silenzio",
-    anno: 2024,
-    tecnica: "Olio su tavola",
-    misure: "100 × 80 cm",
-    prezzo: 1050,
-    stato: "venduto",
-    img: "assets/opere/verde-silenzio.jpg",
-    umore: ["quiete", "lago", "mattino"],
-    sentire:
-      "Un lago la mattina presto, quando la nebbia non si è ancora alzata. Il sole è appena un disco pallido. Tutto è fermo, ma niente è immobile: l'acqua respira sotto la superficie.",
-    guida: [
-      "Ascolta il silenzio del quadro.",
-      "Il disco chiaro non scalda: illumina soltanto.",
-      "Sotto la linea, l'acqua trema appena.",
-      "Rallenta. Il quadro non ha fretta."
-    ],
-    accordo: [174.61, 220.0, 261.63, 349.23]
-  },
-  {
-    id: "ocra",
-    titolo: "Ocra",
-    anno: 2026,
-    tecnica: "Pigmenti naturali su tela",
-    misure: "80 × 100 cm",
-    prezzo: 890,
+    id: "dentro-il-vento",
+    titolo: "Dentro il vento",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
     stato: "disponibile",
-    img: "assets/opere/ocra.jpg",
-    umore: ["terra", "memoria", "sole sui muri"],
+    img: "assets/opere/dentro-il-vento.jpg",
+    umore: ["abbandono", "vertigine", "calore"],
     sentire:
-      "Il colore dei muri vecchi del centro storico, quando il sole del pomeriggio li scalda. Terra, polvere, intonaco. Un quadro che sa di estate passata a camminare all'ombra.",
+      "Un volto con gli occhi chiusi, quasi nascosto nel centro di un turbine di fasce colorate. Tutto intorno gira, ma lui è calmo. È la sensazione di lasciarsi andare in mezzo al caos: il mondo corre, e tu trovi il tuo punto fermo dentro.",
     guida: [
-      "Questo è il colore della terra.",
-      "Guarda la grana: sembra intonaco.",
-      "La fascia scura al centro è un'ombra che passa.",
-      "E sotto, la luce del pomeriggio."
+      "Cerca il volto. È al centro, con gli occhi chiusi.",
+      "Intorno, tutto gira. Lui no.",
+      "Lascia che i colori ti girino attorno.",
+      "Trova anche tu il tuo punto fermo.",
+      "Resta lì ancora un momento."
     ],
     accordo: [130.81, 196.0, 261.63, 329.63]
   },
   {
-    id: "frammento-blu",
-    titolo: "Frammento blu",
-    anno: 2026,
-    tecnica: "Acrilico su tela",
-    misure: "90 × 90 cm",
-    prezzo: 820,
+    id: "sala-da-concerto",
+    titolo: "Sala da concerto",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su supporto rigido",
     stato: "disponibile",
-    img: "assets/opere/frammento-blu.jpg",
-    umore: ["energia", "contrasto", "musica"],
+    img: "assets/opere/sala-da-concerto.jpg",
+    umore: ["musica", "attesa", "calore"],
     sentire:
-      "Un quadro che suona. Il blu profondo è il basso, il giallo è una tromba che entra all'improvviso. Va guardato come si ascolta un pezzo jazz: senza cercare una storia, seguendo il ritmo.",
+      "Una sala piena, vista da lontano: archi, colonne, file di persone, e in basso a sinistra il nero di un pianoforte. Il colore arancio sembra vibrare, ogni linea bianca è una nota. È quel momento prima che inizi la musica, quando tutti trattengono il fiato.",
     guida: [
-      "Questo quadro va ascoltato, non solo guardato.",
-      "Il blu scuro è la nota bassa. Tienila.",
-      "Ecco il giallo: entra all'improvviso.",
-      "Segui il ritmo, non la forma.",
-      "Fine del pezzo. Applausi."
+      "Trova il pianoforte. È nero, in basso a sinistra.",
+      "Ora alza lo sguardo: archi, colonne, persone.",
+      "Le linee bianche vibrano come corde.",
+      "Silenzio in sala. Sta per cominciare.",
+      "Ascolta."
     ],
-    accordo: [146.83, 220.0, 261.63, 349.23]
+    accordo: [146.83, 220.0, 277.18, 329.63]
+  },
+  {
+    id: "il-gatto-che-sogna",
+    titolo: "Il gatto che sogna",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Acrilico su tela",
+    stato: "disponibile",
+    img: "assets/opere/il-gatto-che-sogna.jpg",
+    umore: ["tenerezza", "mistero", "casa"],
+    sentire:
+      "Un muso che ti guarda da vicino, con i baffi bianchi tracciati in un gesto solo. I colori sono quelli della terra e del bosco, rotti da un azzurro improvviso intorno agli occhi. È il gatto di casa che ti fissa e sembra sapere qualcosa che tu non sai.",
+    guida: [
+      "Guardalo negli occhi. Lui ti guarda già.",
+      "I baffi: una pennellata sola, veloce.",
+      "L'azzurro intorno agli occhi è il suo sogno.",
+      "Cosa starà pensando?",
+      "Forse a te."
+    ],
+    accordo: [174.61, 220.0, 261.63, 349.23]
+  },
+  {
+    id: "pioggia-d-argento",
+    titolo: "Pioggia d'argento",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Colore colato su tela",
+    stato: "disponibile",
+    img: "assets/opere/pioggia-d-argento.jpg",
+    umore: ["purezza", "acqua", "lentezza"],
+    sentire:
+      "Il colore qui non è stato steso: è stato lasciato scendere. Bianco, argento e blu colano dall'alto come pioggia su un vetro o come una cascata ghiacciata. È un quadro che rinfresca la stanza, perfetto per chi ha bisogno di calma e di spazio per pensare.",
+    guida: [
+      "Parti dall'alto. Lascia scendere lo sguardo.",
+      "Il colore è colato da solo. Nessun pennello.",
+      "Segui una goccia fino in fondo.",
+      "Come la pioggia su una finestra, la sera.",
+      "Lascia scorrere anche i pensieri."
+    ],
+    accordo: [220.0, 329.63, 440.0, 554.37]
+  },
+  {
+    id: "autoritratto",
+    titolo: "Autoritratto",
+    anno: null, misure: null, prezzo: null,
+    tecnica: "Tecnica mista su carta",
+    stato: "disponibile",
+    img: "assets/opere/autoritratto.jpg",
+    umore: ["identità", "sincerità", "sguardo"],
+    sentire:
+      "Capelli spettinati come pennellate, lo sguardo laterale di chi si osserva senza fare sconti. Il viso è costruito con poche ombre decise e il rosso della maglia lo accende dal basso. Un autoritratto è sempre una confessione: questo è il pittore, così come si vede.",
+    guida: [
+      "Guarda i capelli: sono pennellate libere.",
+      "Ora gli occhi. Guardano di lato.",
+      "Il rosso della maglia scalda tutto il viso.",
+      "Questo è il pittore. Così si vede lui.",
+      "E tu, come ti vedi?"
+    ],
+    accordo: [146.83, 196.0, 246.94, 293.66]
   }
 ];
 

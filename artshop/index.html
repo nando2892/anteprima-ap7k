@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#EEE8DC">
 <meta property="og:title" content="Art Shop · Alessandro, pittore contemporaneo">
 <meta property="og:description" content="Quadri originali, pezzi unici. Visibili dal vivo a Jesi.">
-<meta property="og:image" content="assets/opere/marea-di-settembre.jpg">
+<meta property="og:image" content="assets/opere/criniera.jpg">
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -36,7 +36,7 @@
     <a href="#acquista" data-magnet><span>Acquistare</span></a>
     <a href="#visita" data-magnet><span>Visita</span></a>
   </nav>
-  <a href="#contatti" class="nav__cta" data-magnet>Contatti <i>↘</i></a>
+  <div class="nav__right"><button class="music" id="musicBtn" aria-pressed="false" aria-label="Accendi la musica"><span class="music__bars"><i></i><i></i><i></i><i></i></span><span class="music__txt">Musica</span></button><a href="#contatti" class="nav__cta" data-magnet>Contatti <i>↘</i></a></div>
   <button class="nav__burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="mmenu" aria-hidden="true">
@@ -60,9 +60,9 @@
       <span class="line"><span class="w">addosso.</span></span>
     </h1>
     <div class="hero__stack" aria-hidden="true">
-      <figure class="hs hs--1" data-depth="0.6"><img src="assets/opere/notte-a-jesi.jpg" alt=""></figure>
-      <figure class="hs hs--2" data-depth="1"><img src="assets/opere/marea-di-settembre.jpg" alt=""></figure>
-      <figure class="hs hs--3" data-depth="1.5"><img src="assets/opere/stanza-rossa.jpg" alt=""></figure>
+      <figure class="hs hs--1" data-depth="0.6"><img src="assets/opere/tre-voci.jpg" alt=""></figure>
+      <figure class="hs hs--2" data-depth="1"><img src="assets/opere/criniera.jpg" alt=""></figure>
+      <figure class="hs hs--3" data-depth="1.5"><img src="assets/opere/festa-rossa.jpg" alt=""></figure>
     </div>
     <p class="hero__lead">Quadri originali, uno per uno.<br>Da guardare, da ascoltare, da portare a casa.</p>
     <a href="#opere" class="badge" aria-label="Scopri le opere">
@@ -86,7 +86,7 @@
     <div class="sec-head">
       <p class="sec-num">01</p>
       <h2 class="sec-title reveal-words">La <em>collezione</em></h2>
-      <p class="sec-sub reveal">Clicca su un quadro per entrarci. Ogni opera ha una storia, un'emozione da cercare e un suono.</p>
+      <p class="sec-sub reveal">Clicca su un quadro per entrarci. Ogni opera ha una storia, un'emozione da cercare e una sua musica.</p>
       <div class="filters reveal" role="tablist">
         <button class="is-on" data-f="tutte">Tutte <sup id="cTutte"></sup></button>
         <button data-f="disponibile">Disponibili <sup id="cDisp"></sup></button>
@@ -99,15 +99,15 @@
   <!-- ARTISTA -->
   <section class="artist" id="artista">
     <div class="artist__img reveal-clip">
-      <img src="assets/opere/frammento-blu.jpg" alt="Dettaglio di un'opera di Alessandro" data-parallax="-0.08">
-      <span class="artist__tag">Foto dell'artista</span>
+      <img src="assets/opere/autoritratto.jpg" alt="Autoritratto di Alessandro" data-parallax="-0.08">
+      <span class="artist__tag">Autoritratto</span>
     </div>
     <div class="artist__txt">
       <p class="sec-num">02</p>
       <h2 class="sec-title reveal-words">L'<em>artista</em></h2>
-      <p class="scrub" id="scrub">Sono Alessandro, pittore contemporaneo. Dipingo a Jesi, al Centro Sollievo di Corso Matteotti, dove i miei quadri sono appesi e si possono vedere dal vivo. Non dipingo per spiegare: dipingo per far sentire qualcosa. Un mare che si ritira, una stanza calda, una notte in città. Ogni tela è un pezzo unico, e quando lascia il mio studio porta con sé quell'emozione nella casa di qualcun altro.</p>
+      <p class="scrub" id="scrub">Sono Alessandro, pittore contemporaneo. Dipingo a Jesi, al Centro Sollievo di Corso Matteotti, dove i miei quadri sono appesi e si possono vedere dal vivo. Non dipingo per spiegare: dipingo per far sentire qualcosa. Volti che si parlano, un cavallo in fiamme, un grido che libera, la pioggia che scende piano. Uso il colore puro, la linea netta, la materia spessa. Ogni tela è un pezzo unico, e quando lascia il mio studio porta con sé quell'emozione nella casa di qualcun altro.</p>
       <div class="facts">
-        <div><b data-count="8">0</b><span>opere in collezione</span></div>
+        <div><b data-count="11">0</b><span>opere in collezione</span></div>
         <div><b>1/1</b><span>ogni quadro è unico</span></div>
         <div><b>Jesi</b><span>studio e esposizione</span></div>
       </div>
@@ -200,7 +200,8 @@
   <button class="room__close" aria-label="Chiudi" data-cursor="Chiudi"><span></span><span></span></button>
   <div class="room__inner">
     <div class="room__stage">
-      <div class="room__frame"><img id="roomImg" alt=""></div>
+      <div class="room__frame"><img id="roomImg" alt=""><canvas class="room__reveal" id="reveal" aria-hidden="true"></canvas><div class="loupe" id="loupe" aria-hidden="true"></div></div>
+      <p class="room__hint">Passa sopra il quadro per vedere le pennellate da vicino</p>
     </div>
     <div class="room__info">
       <p class="room__idx"><span id="roomIdx"></span></p>
@@ -234,7 +235,7 @@
   <p class="lm__line" id="lmLine"></p>
   <div class="lm__bar"><i id="lmBar"></i></div>
   <div class="lm__ctrl">
-    <button id="lmSound" aria-pressed="false">Suono: off</button>
+    <button id="lmSound" aria-pressed="false">Musica: off</button>
     <button id="lmExit">Esci ✕</button>
   </div>
 </div>

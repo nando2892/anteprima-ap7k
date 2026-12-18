@@ -9,6 +9,7 @@
   const OPERE = window.OPERE || [];
   const CFG = window.ARTSHOP || {};
   const euro = (n) => n == null ? null : "€ " + n.toLocaleString("it-IT");
+  const info = (o) => [o.tecnica, o.misure].filter(Boolean).join(" · ");
   const wa = (txt) => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`;
 
   /* ---------- dati di contatto ---------- */
@@ -23,10 +24,10 @@
   grid.innerHTML = OPERE.map((o, i) => `
     <article class="card ${o.stato === "venduto" ? "sold" : ""}" data-i="${i}" data-stato="${o.stato}">
       <button class="card__btn" data-cursor="Entra" aria-label="Apri ${o.titolo}">
-        <div class="card__media"><img src="${o.img}" alt="${o.titolo}, ${o.tecnica.toLowerCase()}, ${o.misure}" loading="${i < 2 ? "eager" : "lazy"}"></div>
+        <div class="card__media"><img src="${o.img}" alt="${o.titolo}, ${info(o).toLowerCase()}" loading="${i < 2 ? "eager" : "lazy"}"></div>
         <div class="card__cap">
           <div><h3 class="card__t"><span class="card__n">${String(i + 1).padStart(2, "0")}</span>${o.titolo}</h3>
-          <p class="card__s">${o.tecnica} · ${o.misure}</p></div>
+          <p class="card__s">${info(o)}</p></div>
           <p class="card__p"><span class="dot"></span>${o.stato === "venduto" ? "Venduto" : (euro(o.prezzo) || "Su richiesta")}</p>
         </div>
       </button>
@@ -35,6 +36,7 @@
   $("#cTutte").textContent = OPERE.length;
   $("#cDisp").textContent = OPERE.filter(o => o.stato !== "venduto").length;
   $("#cVend").textContent = OPERE.filter(o => o.stato === "venduto").length;
+  if (!OPERE.some(o => o.stato === "venduto")) $(".filters").remove();
   const countEl = $("[data-count]"); if (countEl) countEl.dataset.count = OPERE.length;
 
   $$(".filters button").forEach(b => b.addEventListener("click", () => {
@@ -160,7 +162,7 @@
 
   /* ---------- HERO: tela dipinta dal mouse ---------- */
   const hero = $(".hero"), cv = $(".hero__paint"), ctx = cv.getContext("2d");
-  const PAL = ["#C8432B", "#24425E", "#D9A441", "#3D6E8F", "#6B5CA5", "#16130F", "#E07A3F"];
+  const PAL = ["#D7262E", "#1F4FA8", "#F2B705", "#2FA36B", "#E85D9A", "#2BB3D6", "#16130F", "#F08A24"];
   let W, H, DPR = Math.min(1.5, devicePixelRatio || 1);
   function size() { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
   size(); addEventListener("resize", size);
@@ -258,7 +260,9 @@
     roomImg.src = o.img; roomImg.alt = o.titolo;
     $("#roomIdx").textContent = `Opera ${String(i + 1).padStart(2, "0")} / ${String(OPERE.length).padStart(2, "0")}`;
     $("#roomTitle").textContent = o.titolo;
-    $("#roomYear").textContent = o.anno; $("#roomTech").textContent = o.tecnica; $("#roomSize").textContent = o.misure;
+    [["#roomYear", o.anno], ["#roomTech", o.tecnica], ["#roomSize", o.misure]].forEach(([id, v]) => {
+      $(id).textContent = v ?? ""; $(id).parentElement.hidden = v == null;
+    });
     $("#roomFeel").textContent = o.sentire;
     $("#roomMood").innerHTML = o.umore.map(m => `<li>${m}</li>`).join("");
     const sold = o.stato === "venduto";
@@ -267,7 +271,7 @@
     btn.textContent = sold ? "Chiedi un'opera simile" : "Lo voglio";
     btn.href = wa(sold
       ? `Ciao ${CFG.artista}, ho visto "${o.titolo}" su Art Shop (venduto). Hai opere simili o potresti dipingerne una su commissione?`
-      : `Ciao ${CFG.artista}, mi interessa il quadro "${o.titolo}" (${o.misure}) che ho visto su Art Shop. È ancora disponibile?`);
+      : `Ciao ${CFG.artista}, mi interessa il quadro "${o.titolo}" che ho visto su Art Shop. È ancora disponibile?`);
   }
   function applyPalette() {
     const p = palette(roomImg);
@@ -294,6 +298,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         roomImg.style.transition = "transform 1.15s cubic-bezier(.77,0,.18,1)";
         roomImg.style.transform = "none";
+        if (Music.on) Music.setChord(OPERE[cur_i].accordo);
         setTimeout(() => { room.classList.add("show-info"); fromEl.style.visibility = ""; $(".room__close").focus({ preventScroll: true }); }, reduce ? 0 : 650);
       }));
     };
@@ -313,7 +318,7 @@
     }
     setTimeout(() => room.classList.remove("open"), 250);
     setTimeout(() => {
-      room.setAttribute("aria-hidden", "true"); document.body.classList.remove("no-scroll");
+      room.setAttribute("aria-hidden", "true"); document.body.classList.remove("no-scroll"); if (Music.on) Music.setChord(null);
       roomImg.style.transition = "none"; roomImg.style.transform = "none"; closing = false; cards[cur_i] && $(".card__btn", cards[cur_i]).focus({ preventScroll: true }); cur_i = -1;
     }, 1150);
   }
@@ -327,10 +332,11 @@
       cur_i = i; fill(i); $(".room__inner").scrollTo({ top: 0 });
       const done = () => {
         applyPalette();
-        roomImg.style.transition = "none"; roomImg.style.transform = `translateX(${dir * 60}px) rotate(${dir * 2}deg)`;
+        roomImg.style.transition = "none"; roomImg.style.transform = "none";
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          roomImg.style.transition = "transform .7s cubic-bezier(.16,1,.3,1), opacity .6s"; roomImg.style.transform = "none"; roomImg.style.opacity = 1;
+          brushReveal(); roomImg.style.opacity = 1;
           room.classList.add("show-info");
+          if (Music.on) Music.setChord(OPERE[cur_i].accordo);
         }));
       };
       if (roomImg.complete && roomImg.naturalWidth) done(); else roomImg.onload = () => { roomImg.onload = null; done(); };
@@ -347,14 +353,54 @@
     if (e.key === "ArrowRight") swap(1);
     if (e.key === "ArrowLeft") swap(-1);
   });
-  // il quadro si inclina seguendo il mouse
-  $(".room__stage").addEventListener("pointermove", e => {
-    if (!finePointer || reduce) return;
-    const r = frameEl.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    frameEl.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  // lente: vedi le pennellate da vicino
+  const loupe = $("#loupe"), ZOOM = 2.6;
+  frameEl.addEventListener("pointermove", e => {
+    if (!finePointer || !room.classList.contains("show-info")) return;
+    const r = roomImg.getBoundingClientRect(), fr = frameEl.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { loupe.classList.remove("on"); return; }
+    loupe.style.backgroundImage = `url("${roomImg.src}")`;
+    loupe.style.backgroundSize = `${r.width * ZOOM}px ${r.height * ZOOM}px`;
+    loupe.style.backgroundPosition = `${-(x * ZOOM - 95)}px ${-(y * ZOOM - 95)}px`;
+    loupe.style.left = (e.clientX - fr.left) + "px"; loupe.style.top = (e.clientY - fr.top) + "px";
+    loupe.classList.add("on"); cur.style.opacity = 0;
   });
-  $(".room__stage").addEventListener("pointerleave", () => frameEl.style.transform = "");
+  frameEl.addEventListener("pointerleave", () => { loupe.classList.remove("on"); cur.style.opacity = ""; });
+
+  // rivelazione a pennello: il quadro si "dipinge" davanti a te
+  const rv = $("#reveal"), rctx = rv.getContext("2d");
+  function brushReveal() {
+    if (reduce) return;
+    const r = roomImg.getBoundingClientRect(); if (!r.width) return;
+    const d = Math.min(2, devicePixelRatio || 1);
+    rv.width = r.width * d; rv.height = r.height * d; rctx.setTransform(d, 0, 0, d, 0, 0);
+    rctx.globalCompositeOperation = "source-over";
+    rctx.fillStyle = getComputedStyle(room).getPropertyValue("--room") || "#1b1712";
+    rctx.fillRect(0, 0, r.width, r.height);
+    rv.classList.add("on");
+    rctx.globalCompositeOperation = "destination-out";
+    const rows = 7, bw = r.height / rows * 1.5, t0 = performance.now(), dur = 1300;
+    let last = 0;
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / dur), tot = p * rows;
+      for (let k = Math.floor(last); k <= Math.min(rows - 1, Math.floor(tot)); k++) {
+        const a = k === Math.floor(last) ? last - k : 0, b = Math.min(1, tot - k);
+        if (b <= a) continue;
+        const y = (k + .5) * r.height / rows, dir = k % 2 ? -1 : 1;
+        for (let s2 = a; s2 < b; s2 += 0.006) {
+          const x = dir > 0 ? s2 * (r.width + 80) - 40 : r.width + 40 - s2 * (r.width + 80);
+          for (let j = 0; j < 14; j++) {
+            rctx.beginPath();
+            rctx.arc(x + (Math.random() - .5) * 10, y + (j / 13 - .5) * bw + Math.sin(s2 * 9 + k) * 12, 3 + Math.random() * 7, 0, 6.283);
+            rctx.fill();
+          }
+        }
+      }
+      last = tot;
+      if (p < 1) requestAnimationFrame(step); else { rctx.fillRect(0, 0, r.width, r.height); setTimeout(() => rv.classList.remove("on"), 50); }
+    })(t0);
+  }
   // swipe su telefono
   let tx0 = null;
   room.addEventListener("touchstart", e => tx0 = e.touches[0].clientX, { passive: true });
@@ -362,7 +408,7 @@
 
   /* ---------- ASCOLTA IL QUADRO ---------- */
   const lm = $("#lm"), lmImg = $("#lmImg"), lmLine = $("#lmLine"), lmBar = $("#lmBar"), lmWrap = $("#lmImgWrap");
-  let lmTimer = null, lmRaf = null, audio = null, soundOn = false;
+  let lmTimer = null, lmRaf = null;
   function showLine(txt) {
     lmLine.classList.remove("on"); lmLine.classList.add("off");
     setTimeout(() => {
@@ -385,52 +431,102 @@
       lmWrap.style.transform = `translate3d(${-ox * 50}px,${-oy * 40}px,0)`;
       lmRaf = requestAnimationFrame(bar);
     })(t0);
-    if (soundOn) startSound(o.accordo);
+    if (!Music.on) { Music.start(o.accordo); syncMusicUI(); } else Music.setChord(o.accordo);
   }
   function exitListen() {
     clearInterval(lmTimer); cancelAnimationFrame(lmRaf);
     lm.classList.remove("open"); lm.setAttribute("aria-hidden", "true");
-    lmLine.classList.remove("on"); stopSound();
+    lmLine.classList.remove("on");
   }
   $("#listenBtn").addEventListener("click", enterListen);
   $("#lmExit").addEventListener("click", exitListen);
-  $("#lmSound").addEventListener("click", (e) => {
-    soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
-    e.currentTarget.textContent = "Suono: " + (soundOn ? "on" : "off");
-    soundOn ? startSound(OPERE[cur_i].accordo) : stopSound();
-  });
+  function syncMusicUI() {
+    const on = Music.on;
+    $("#musicBtn").setAttribute("aria-pressed", on);
+    $("#musicBtn").setAttribute("aria-label", on ? "Spegni la musica" : "Accendi la musica");
+    $("#lmSound").setAttribute("aria-pressed", on);
+    $("#lmSound").textContent = "Musica: " + (on ? "on" : "off");
+  }
+  const toggleMusic = () => {
+    Music.on ? Music.stop() : Music.start(cur_i >= 0 ? OPERE[cur_i].accordo : null);
+    syncMusicUI();
+  };
+  $("#lmSound").addEventListener("click", toggleMusic);
+  $("#musicBtn").addEventListener("click", toggleMusic);
 
-  // un tappeto sonoro leggero, diverso per ogni quadro
-  function startSound(freqs) {
-    stopSound();
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const ac = new AC(), master = ac.createGain(), lp = ac.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 0.7;
-    master.gain.value = 0; master.connect(ac.destination); lp.connect(master);
-    const nodes = [];
-    freqs.forEach((f, i) => {
-      [-4, 4].forEach(det => {
-        const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
-        o.type = i === 0 ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = det;
-        g.gain.value = 0.05 / (i + 1);
-        lfo.frequency.value = 0.05 + i * 0.03; lg.gain.value = 0.03 / (i + 1);
-        lfo.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(lp);
-        o.start(); lfo.start(); nodes.push(o, lfo);
+  /* ---------- MUSICA generativa: pad lento + note di pianoforte morbide, sempre diverse ---------- */
+  const Music = (() => {
+    const PROG = [ // Do maj9, La m9, Fa maj7, Sol 6/9: accordi lenti e luminosi
+      [130.81, 196.0, 246.94, 293.66], [110.0, 164.81, 246.94, 261.63],
+      [87.31, 174.61, 220.0, 329.63], [98.0, 146.83, 246.94, 329.63]
+    ];
+    const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+    let ac, master, wet, voices = [], timers = [], chord = null, step = 0, api = { on: false };
+    function impulse(sec) {
+      const len = ac.sampleRate * sec, b = ac.createBuffer(2, len, ac.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      return b;
+    }
+    function build() {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = 0;
+      const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+      const rev = ac.createConvolver(); rev.buffer = impulse(3.2);
+      wet = ac.createGain(); wet.gain.value = 0.55; wet.connect(rev); rev.connect(master);
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 750; lp.Q.value = 0.5;
+      const padGain = ac.createGain(); padGain.gain.value = 0.16; lp.connect(padGain); padGain.connect(master); padGain.connect(wet);
+      const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.05; lg.gain.value = 300; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+      for (let i = 0; i < 4; i++) {
+        const g = ac.createGain(); g.gain.value = 0.22 / (1 + i * 0.4); g.connect(lp);
+        const pair = [-5, 5].map(det => { const o = ac.createOscillator(); o.type = i ? "triangle" : "sine"; o.detune.value = det; o.connect(g); o.start(); return o; });
+        voices.push(pair);
+      }
+      return true;
+    }
+    function setPad(fr) {
+      const t = ac.currentTime;
+      voices.forEach((pair, i) => pair.forEach(o => o.frequency.setTargetAtTime(fr[i % fr.length], t, 1.2)));
+    }
+    function pluck() {
+      if (!api.on) return;
+      const base = chord || PROG[step % PROG.length];
+      const pool = chord ? chord.map(f => f * 4).concat(chord.map(f => f * 2)) : PENTA;
+      const f = pool[Math.floor(Math.random() * pool.length)], t = ac.currentTime;
+      [1, 2.01].forEach((m, k) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = k ? "sine" : "triangle"; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k ? 0.018 : 0.07, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+        o.connect(g); g.connect(master); g.connect(wet); o.start(t); o.stop(t + 3);
       });
-    });
-    const sweep = ac.createOscillator(), sg = ac.createGain(); sweep.frequency.value = 0.04; sg.gain.value = 400;
-    sweep.connect(sg); sg.connect(lp.frequency); sweep.start(); nodes.push(sweep);
-    master.gain.linearRampToValueAtTime(0.9, ac.currentTime + 4);
-    audio = { ac, master, nodes };
-  }
-  function stopSound() {
-    if (!audio) return; const a = audio; audio = null;
-    a.master.gain.cancelScheduledValues(a.ac.currentTime);
-    a.master.gain.setValueAtTime(a.master.gain.value, a.ac.currentTime);
-    a.master.gain.linearRampToValueAtTime(0, a.ac.currentTime + 1.5);
-    setTimeout(() => a.ac.close(), 1700);
-  }
-
+      timers.push(setTimeout(pluck, 700 + Math.random() * 2200 * (Math.random() < .2 ? 2 : 1)));
+      if (timers.length > 40) timers = timers.slice(-5);
+    }
+    function advance() {
+      if (!api.on) return;
+      if (!chord) { step++; setPad(PROG[step % PROG.length]); }
+      timers.push(setTimeout(advance, 9000));
+    }
+    api.start = (c) => {
+      if (api.on) return;
+      if (!ac && !build()) return;
+      ac.resume && ac.resume();
+      api.on = true; chord = c || null;
+      setPad(chord || PROG[step % PROG.length]);
+      master.gain.cancelScheduledValues(ac.currentTime);
+      master.gain.setTargetAtTime(0.85, ac.currentTime, 1.5);
+      timers.push(setTimeout(pluck, 1200), setTimeout(advance, 9000));
+    };
+    api.stop = () => {
+      if (!api.on) return; api.on = false;
+      timers.forEach(clearTimeout); timers = [];
+      master.gain.setTargetAtTime(0, ac.currentTime, 0.6);
+      setTimeout(() => { if (!api.on) ac.suspend && ac.suspend(); }, 3000);
+    };
+    api.setChord = (c) => { chord = c || null; if (api.on) setPad(chord || PROG[step % PROG.length]); };
+    return api;
+  })();
   /* ---------- modulo contatti → WhatsApp ---------- */
   $("#form").addEventListener("submit", e => {
     e.preventDefault();
