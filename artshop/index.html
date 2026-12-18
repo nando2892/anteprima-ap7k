@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Shop · Alessandro, pittore contemporaneo a Jesi</title>
+<meta name="claude:search" content="Sito vetrina e negozio di un pittore contemporaneo: collezione di quadri cliccabili con scheda emozionale, modalità immersiva con frasi guidate e suono, contatti WhatsApp. Stile galleria d'arte editoriale, tipografia serif grande, animazioni con pennello che dipinge seguendo il mouse.">
+<meta name="description" content="Art Shop: i quadri originali di Alessandro, pittore contemporaneo di Jesi. Guarda le opere, ascolta cosa raccontano e vienile a vedere dal vivo in Corso Matteotti 48.">
+<meta name="theme-color" content="#EEE8DC">
+<meta property="og:title" content="Art Shop · Alessandro, pittore contemporaneo">
+<meta property="og:description" content="Quadri originali, pezzi unici. Visibili dal vivo a Jesi.">
+<meta property="og:image" content="assets/opere/marea-di-settembre.jpg">
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130F'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23C8432B' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body class="is-loading">
+
+<!-- LOADER -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__word"><span>Art</span><em>Shop</em></div>
+  <div class="loader__count"><span id="loadNum">0</span></div>
+  <div class="loader__wipe"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="nav__logo" data-magnet>Art <em>Shop</em></a>
+  <nav class="nav__links" aria-label="Menu principale">
+    <a href="#opere" data-magnet><span>Opere</span></a>
+    <a href="#artista" data-magnet><span>L'artista</span></a>
+    <a href="#acquista" data-magnet><span>Acquistare</span></a>
+    <a href="#visita" data-magnet><span>Visita</span></a>
+  </nav>
+  <a href="#contatti" class="nav__cta" data-magnet>Contatti <i>↘</i></a>
+  <button class="nav__burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mmenu" aria-hidden="true">
+  <a href="#opere">Opere</a><a href="#artista">L'artista</a><a href="#acquista">Acquistare</a><a href="#visita">Visita</a><a href="#contatti">Contatti</a>
+  <p class="mmenu__foot">Corso Matteotti 48 · Jesi</p>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas class="hero__paint" aria-hidden="true"></canvas>
+    <div class="hero__meta">
+      <span>Alessandro</span>
+      <span>Pittore contemporaneo</span>
+      <span>Jesi, Marche</span>
+    </div>
+    <h1 class="hero__title">
+      <span class="line"><span class="w">Il</span> <span class="w">colore</span></span>
+      <span class="line line--indent"><em class="w">che resta</em></span>
+      <span class="line"><span class="w">addosso.</span></span>
+    </h1>
+    <div class="hero__stack" aria-hidden="true">
+      <figure class="hs hs--1" data-depth="0.6"><img src="assets/opere/notte-a-jesi.jpg" alt=""></figure>
+      <figure class="hs hs--2" data-depth="1"><img src="assets/opere/marea-di-settembre.jpg" alt=""></figure>
+      <figure class="hs hs--3" data-depth="1.5"><img src="assets/opere/stanza-rossa.jpg" alt=""></figure>
+    </div>
+    <p class="hero__lead">Quadri originali, uno per uno.<br>Da guardare, da ascoltare, da portare a casa.</p>
+    <a href="#opere" class="badge" aria-label="Scopri le opere">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#circ" textLength="486" lengthAdjust="spacing">Scopri le opere · Pezzi unici · Scopri le opere · Pezzi unici ·</textPath></text></svg>
+      <span class="badge__arrow">↓</span>
+    </a>
+    <p class="hero__hint">Muovi il mouse: stai dipingendo.</p>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Opere originali</span><b>✺</b><span><em>Pezzi unici</em></span><b>✺</b><span>Visibili dal vivo a Jesi</span><b>✺</b><span><em>Firmate dall'artista</em></span><b>✺</b>
+      <span>Opere originali</span><b>✺</b><span><em>Pezzi unici</em></span><b>✺</b><span>Visibili dal vivo a Jesi</span><b>✺</b><span><em>Firmate dall'artista</em></span><b>✺</b>
+    </div>
+  </div>
+
+  <!-- OPERE -->
+  <section class="works" id="opere">
+    <div class="sec-head">
+      <p class="sec-num">01</p>
+      <h2 class="sec-title reveal-words">La <em>collezione</em></h2>
+      <p class="sec-sub reveal">Clicca su un quadro per entrarci. Ogni opera ha una storia, un'emozione da cercare e un suono.</p>
+      <div class="filters reveal" role="tablist">
+        <button class="is-on" data-f="tutte">Tutte <sup id="cTutte"></sup></button>
+        <button data-f="disponibile">Disponibili <sup id="cDisp"></sup></button>
+        <button data-f="venduto">Vendute <sup id="cVend"></sup></button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ARTISTA -->
+  <section class="artist" id="artista">
+    <div class="artist__img reveal-clip">
+      <img src="assets/opere/frammento-blu.jpg" alt="Dettaglio di un'opera di Alessandro" data-parallax="-0.08">
+      <span class="artist__tag">Foto dell'artista</span>
+    </div>
+    <div class="artist__txt">
+      <p class="sec-num">02</p>
+      <h2 class="sec-title reveal-words">L'<em>artista</em></h2>
+      <p class="scrub" id="scrub">Sono Alessandro, pittore contemporaneo. Dipingo a Jesi, al Centro Sollievo di Corso Matteotti, dove i miei quadri sono appesi e si possono vedere dal vivo. Non dipingo per spiegare: dipingo per far sentire qualcosa. Un mare che si ritira, una stanza calda, una notte in città. Ogni tela è un pezzo unico, e quando lascia il mio studio porta con sé quell'emozione nella casa di qualcun altro.</p>
+      <div class="facts">
+        <div><b data-count="8">0</b><span>opere in collezione</span></div>
+        <div><b>1/1</b><span>ogni quadro è unico</span></div>
+        <div><b>Jesi</b><span>studio e esposizione</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COME ACQUISTARE -->
+  <section class="buy" id="acquista">
+    <div class="sec-head sec-head--light">
+      <p class="sec-num">03</p>
+      <h2 class="sec-title reveal-words">Come si <em>acquista</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step__n">i</span><h3>Scegli</h3><p>Sfoglia la collezione ed entra nei quadri che ti parlano.</p></li>
+      <li class="step reveal"><span class="step__n">ii</span><h3>Scrivi</h3><p>Un messaggio su WhatsApp con il titolo dell'opera. Rispondo io, di persona.</p></li>
+      <li class="step reveal"><span class="step__n">iii</span><h3>Vieni a vederlo</h3><p>Il quadro ti aspetta dal vivo in Corso Matteotti 48, a Jesi.</p></li>
+      <li class="step reveal"><span class="step__n">iv</span><h3>Portalo a casa</h3><p>Ritiro a mano oppure spedizione imballata con cura, con certificato firmato.</p></li>
+    </ol>
+    <div class="commission reveal">
+      <p>Hai una parete, un colore, un'idea?</p>
+      <h3>Dipingo anche <em>su commissione.</em></h3>
+      <a class="btn btn--light" href="#contatti" data-magnet>Raccontami cosa cerchi</a>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="visit" id="visita">
+    <div class="visit__left">
+      <p class="sec-num">04</p>
+      <h2 class="sec-title reveal-words">Vieni a <em>vederli</em> dal vivo</h2>
+      <p class="reveal">Un quadro su uno schermo è una promessa. Dal vivo è un'altra cosa: la grana della tela, lo spessore del colore, la luce che cambia. Le opere sono esposte qui.</p>
+    </div>
+    <a class="place reveal" id="placeCard" href="#" target="_blank" rel="noopener" data-cursor="Apri mappa">
+      <svg class="place__map" viewBox="0 0 400 300" aria-hidden="true">
+        <path d="M-10 210 C 80 190, 120 120, 210 140 S 330 90, 420 70" class="road road--main"/>
+        <path d="M60 -10 C 90 80, 130 160, 120 310" class="road"/>
+        <path d="M250 -10 C 240 90, 290 190, 270 310" class="road"/>
+        <path d="M-10 90 C 100 100, 200 60, 420 160" class="road road--thin"/>
+        <path d="M-10 260 C 120 250, 260 270, 420 240" class="road road--thin"/>
+        <circle cx="210" cy="140" r="36" class="pulse"/>
+        <circle cx="210" cy="140" r="7" class="pin"/>
+      </svg>
+      <div class="place__info">
+        <p class="place__k">Centro Sollievo</p>
+        <p class="place__v">Corso Matteotti 48<br>60035 Jesi (AN)</p>
+        <span class="place__go">Indicazioni ↗</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contact" id="contatti">
+    <p class="sec-num">05</p>
+    <h2 class="contact__big reveal-words">Scrivimi<em>.</em></h2>
+    <div class="contact__cols">
+      <div class="contact__direct reveal">
+        <a class="btn btn--wa" id="waBtn" href="#" target="_blank" rel="noopener" data-magnet>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Scrivi su WhatsApp
+        </a>
+        <a class="contact__tel" id="telLink" href="#"><span id="telTxt"></span></a>
+        <p class="contact__note">Rispondo personalmente. Per vedere un quadro dal vivo, scrivimi e ci mettiamo d'accordo.</p>
+      </div>
+      <form class="form reveal" id="form" novalidate>
+        <label class="field"><span>Il tuo nome</span><input name="nome" required autocomplete="name"></label>
+        <label class="field"><span>Ti interessa</span>
+          <select name="interesse" id="interesse"><option>Un quadro della collezione</option><option>Un quadro su commissione</option><option>Vedere le opere dal vivo</option><option>Altro</option></select>
+        </label>
+        <label class="field field--area"><span>Messaggio</span><textarea name="msg" rows="3"></textarea></label>
+        <button class="btn btn--dark" type="submit" data-magnet>Invia il messaggio <i>→</i></button>
+        <a class="form__open" id="formOpen" href="#" target="_blank" rel="noopener" hidden>Apri WhatsApp con il messaggio pronto →</a>
+        <p class="form__hint">Il messaggio si apre già scritto su WhatsApp: ti basta premere invio.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__big" aria-hidden="true">Art <em>Shop</em></div>
+  <div class="foot__row">
+    <span>© <span id="year"></span> Art Shop · Alessandro, pittore</span>
+    <span>Corso Matteotti 48 · Jesi</span>
+    <a href="#top">Torna su ↑</a>
+  </div>
+</footer>
+
+<!-- SCHEDA OPERA -->
+<div class="room" id="room" aria-hidden="true" role="dialog" aria-label="Scheda opera">
+  <div class="room__bg"></div>
+  <button class="room__close" aria-label="Chiudi" data-cursor="Chiudi"><span></span><span></span></button>
+  <div class="room__inner">
+    <div class="room__stage">
+      <div class="room__frame"><img id="roomImg" alt=""></div>
+    </div>
+    <div class="room__info">
+      <p class="room__idx"><span id="roomIdx"></span></p>
+      <h2 class="room__title" id="roomTitle"></h2>
+      <dl class="room__meta">
+        <div><dt>Anno</dt><dd id="roomYear"></dd></div>
+        <div><dt>Tecnica</dt><dd id="roomTech"></dd></div>
+        <div><dt>Misure</dt><dd id="roomSize"></dd></div>
+      </dl>
+      <p class="room__k">Cosa dovresti sentire</p>
+      <p class="room__feel" id="roomFeel"></p>
+      <ul class="room__mood" id="roomMood"></ul>
+      <div class="room__palette" id="roomPal" aria-label="Colori dell'opera"></div>
+      <div class="room__buy">
+        <p class="room__price" id="roomPrice"></p>
+        <a class="btn btn--light" id="roomWa" href="#" target="_blank" rel="noopener">Lo voglio</a>
+      </div>
+      <button class="listen" id="listenBtn"><span class="listen__ico"><i></i><i></i><i></i></span> Ascolta il quadro</button>
+    </div>
+  </div>
+  <div class="room__nav">
+    <button id="prevBtn" aria-label="Opera precedente">← Prec.</button>
+    <button id="nextBtn" aria-label="Opera successiva">Succ. →</button>
+  </div>
+</div>
+
+<!-- ASCOLTA IL QUADRO -->
+<div class="listenmode" id="lm" aria-hidden="true">
+  <div class="lm__img" id="lmImgWrap"><img id="lmImg" alt=""></div>
+  <div class="lm__vignette"></div>
+  <p class="lm__line" id="lmLine"></p>
+  <div class="lm__bar"><i id="lmBar"></i></div>
+  <div class="lm__ctrl">
+    <button id="lmSound" aria-pressed="false">Suono: off</button>
+    <button id="lmExit">Esci ✕</button>
+  </div>
+</div>
+
+<script src="assets/opere.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
