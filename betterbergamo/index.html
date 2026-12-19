@@ -561,7 +561,7 @@ function renderHours(){
   const inF=F.find(f=>min>=toMin(f[0])&&min<toMin(f[1]));
   const next=F.find(f=>toMin(f[0])>min);
   let txt,nav='Aperto H24';
-  if(inF){txt=`Aperto ora · gioco attivo fino alle ${inF[1]==='24:00'?'24:00 e oltre':inF[1]}`;}
+  if(inF){txt=`Aperto ora · gioco attivo fino alle ${inF[1]==='24:00'?'07:30':inF[1]}`;}
   else {txt=`Aperto ora · pausa gioco per ordinanza fino alle ${next?next[0]:'07:30'} (bar, biliardo e TV sempre attivi)`;}
   ['#navDot','#bigDot'].forEach(s=>$(s).classList.add('on'));
   $('#navStatus').textContent=nav;$('#bigStatus').textContent=txt;
