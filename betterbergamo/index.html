@@ -266,7 +266,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
 /* ===== GIOCHI: arena (lista + palco) ===== */
 .arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:stretch}
 .glist{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.grow{position:relative;display:grid;grid-template-columns:46px 52px 1fr auto;align-items:center;gap:14px;padding:15px 18px 15px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .35s,padding .35s;overflow:hidden}
+.grow{position:relative;display:grid;grid-template-columns:46px 52px 1fr auto;align-items:center;gap:14px;padding:15px 18px 15px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .35s,padding .35s,opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);overflow:hidden}
 .grow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green2);box-shadow:0 0 16px var(--green2);transform:scaleY(0);transition:transform .35s}
 .grow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(227,0,27,.22),rgba(227,0,27,0) 70%);opacity:0;transition:opacity .35s;pointer-events:none}
 .grow .gn{font:700 13px Orbitron;color:#5a5a5a;letter-spacing:.1em;transition:color .35s}
