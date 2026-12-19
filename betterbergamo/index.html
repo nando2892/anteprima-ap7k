@@ -550,7 +550,8 @@ fetch('match.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.d
 const giorni=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
 const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function renderHours(){
-  const now=new Date(), d=now.getDay(), min=now.getHours()*60+now.getMinutes();
+  // ora italiana, qualunque sia il fuso di chi visita
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})), d=now.getDay(), min=now.getHours()*60+now.getMinutes();
   const order=[1,2,3,4,5,6,0], F=CONFIG.fasce;
   const fasceTxt=F.map(f=>f[0]+'–'+f[1]).join(' · ');
   $('#hours').innerHTML=order.map(k=>`<li class="${k===d?'today':''}"><span>${giorni[k]}</span><b>${fasceTxt}</b></li>`).join('');
