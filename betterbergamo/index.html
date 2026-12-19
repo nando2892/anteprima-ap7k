@@ -57,10 +57,10 @@ nav.scrolled{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);padding:8px 4
 .brand .sep{width:1px;height:28px;background:var(--line)}
 .better-badge{display:flex;align-items:center;gap:8px;font:700 12px Orbitron;color:var(--green2)}
 .better-badge img{height:46px;border-radius:8px;background:#fff;padding:2px;box-shadow:0 0 18px rgba(227,0,27,.45)}
-nav ul{display:flex;gap:28px;list-style:none}
-nav ul a{font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--muted);position:relative;transition:color .3s}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16.5px;color:#f0f0f0;text-shadow:0 0 14px rgba(227,0,27,.35);position:relative;transition:color .3s}
 nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .3s}
-nav ul a:hover{color:#fff}nav ul a:hover::after{width:100%}
+nav ul a:hover{color:#ff2d3f}nav ul a:hover::after{width:100%}
 .open-pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:40px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:14px}
 .dot{width:9px;height:9px;border-radius:50%;background:#555;box-shadow:none}
 .dot.on{background:var(--green2);box-shadow:0 0 12px var(--green2);animation:pulse 1.4s infinite}
@@ -99,7 +99,7 @@ h1 .l2{display:block;font-size:.62em;letter-spacing:.55em;color:var(--green2);te
 .hero-stats{position:absolute;z-index:2;right:6vw;bottom:9vh;display:flex;gap:16px}
 .stat{padding:16px 20px;border:1px solid var(--line);background:rgba(12,8,8,.55);backdrop-filter:blur(10px);border-radius:14px;min-width:130px}
 .stat b{display:block;font:900 30px Orbitron;color:var(--gold);text-shadow:0 0 18px rgba(255,255,255,.5)}
-.stat span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}
+.stat span{font-size:15px;font-weight:700;color:#e6e6e6;text-transform:uppercase;letter-spacing:.12em}
 .scroll-hint{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
 .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--green2);transform:translateX(-50%);animation:sh 1.6s infinite}
 @keyframes sh{70%{transform:translate(-50%,14px);opacity:0}100%{opacity:0}}
@@ -122,19 +122,19 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .reveal.in{opacity:1;transform:none}
 
 /* Giochi: card 3D */
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1200px}
-.gcard{position:relative;height:340px;border-radius:20px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01));border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s ease-out, box-shadow .4s;overflow:hidden;cursor:pointer}
+.games{display:grid;max-width:1180px;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1200px}
+.gcard{position:relative;height:232px;border-radius:18px;padding:22px 24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01));border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s ease-out, box-shadow .4s;overflow:hidden;cursor:pointer}
 .gcard::before{content:"";position:absolute;inset:-2px;border-radius:22px;padding:2px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--c1) 80%,var(--c2) 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 4s linear infinite;opacity:.0;transition:opacity .4s}
 .gcard:hover::before{opacity:1}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes rot{to{--a:360deg}}
 .gcard:hover{box-shadow:0 30px 80px -20px var(--c1)}
-.gcard .ico{font-size:64px;transform:translateZ(70px);filter:drop-shadow(0 0 22px var(--c1));display:inline-block}
-.gcard h3{font:900 21px Orbitron;text-transform:uppercase;margin-top:26px;transform:translateZ(50px)}
-.gcard p{color:var(--muted);margin-top:10px;transform:translateZ(35px)}
+.gcard .ico{font-size:44px;transform:translateZ(70px);filter:drop-shadow(0 0 22px var(--c1));display:inline-block}
+.gcard h3{font:900 17px Orbitron;text-transform:uppercase;margin-top:14px;transform:translateZ(50px)}
+.gcard p{color:var(--muted);margin-top:6px;font-size:15.5px;line-height:1.4;transform:translateZ(35px)}
 .gcard .tag{position:absolute;top:22px;right:22px;font:700 11px Orbitron;letter-spacing:.15em;padding:5px 10px;border-radius:30px;background:var(--c1);color:#000;transform:translateZ(60px)}
 .gcard .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%)}
-.gcard .num{position:absolute;right:-10px;bottom:-30px;font:900 150px Orbitron;color:rgba(255,255,255,.03);transform:translateZ(10px)}
+.gcard .num{position:absolute;right:-6px;bottom:-22px;font:900 100px Orbitron;color:rgba(255,255,255,.03);transform:translateZ(10px)}
 
 /* Live / match del giorno */
 #live{background:radial-gradient(ellipse at 20% 0%,rgba(227,0,27,.12),transparent 50%),radial-gradient(ellipse at 90% 100%,rgba(227,0,27,.18),transparent 50%),var(--bg2)}
@@ -176,6 +176,7 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .ncard h3{font:700 24px Orbitron;margin:10px 0 8px;line-height:1.2}
 .ncard.big h3{font-size:34px}
 .ncard p{color:#c3c6e0}
+.art1.photo{background:linear-gradient(to top,rgba(5,5,5,.95) 12%,rgba(5,5,5,.35) 55%,rgba(5,5,5,.1)),url(foto/sala.webp) center/cover no-repeat}
 .art1{background:radial-gradient(circle at 70% 30%,rgba(255,45,63,.55),transparent 40%),radial-gradient(circle at 20% 80%,rgba(140,0,18,.8),transparent 50%),linear-gradient(to top,#050505 10%,transparent 70%),#1a0306}
 .art2{background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#1c1c1c}
 .art3{background:radial-gradient(circle at 30% 20%,rgba(227,0,27,.6),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#160405}
@@ -231,14 +232,16 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
 .social a:hover{background:var(--violet);border-color:var(--violet)}
 .legal{margin-top:30px;font-size:13px;line-height:1.6;opacity:.8}
 
+/* link servizi */
+.svc-link{display:inline-block;margin-top:12px;font:700 12px Orbitron;letter-spacing:.12em;color:#ff2d3f;border-bottom:1px solid #ff2d3f;padding-bottom:2px;position:relative;z-index:1}
 /* coming soon */
 .gcard .tag{color:#000}
 .gcard.soon .ico,.gcard.soon h3,.gcard.soon p{opacity:.55}
 .gcard.soon .tag{background:#e3001b;color:#fff;animation:pulse 1.6s infinite}
-.gcard.soon::after{content:"COMING SOON";position:absolute;left:-50px;bottom:34px;transform:rotate(-12deg) translateZ(40px);width:140%;text-align:center;font:900 15px Orbitron;letter-spacing:.35em;padding:8px 0;background:repeating-linear-gradient(45deg,#e3001b 0 14px,#b30016 14px 28px);color:#fff;box-shadow:0 0 30px rgba(227,0,27,.5)}
+ .gcard.soon::after{content:"COMING SOON";position:absolute;left:-50px;bottom:22px;transform:rotate(-12deg) translateZ(40px);width:140%;text-align:center;font:900 15px Orbitron;letter-spacing:.35em;padding:8px 0;background:repeating-linear-gradient(45deg,#e3001b 0 14px,#b30016 14px 28px);color:#fff;box-shadow:0 0 30px rgba(227,0,27,.5)}
 .ncard.soon .date{color:#fff;background:#e3001b;padding:3px 10px;border-radius:20px;align-self:flex-start}
-.acard{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:70px;border-radius:7px;background:#fff;color:#e3001b;font-family:Georgia,serif;line-height:1;box-shadow:0 0 22px rgba(255,45,63,.6);transform:rotate(-8deg)}
-.acard b{font-size:26px}.acard i{font-style:normal;font-size:28px}
+.acard{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:54px;border-radius:7px;background:#fff;color:#e3001b;font-family:Georgia,serif;line-height:1;box-shadow:0 0 22px rgba(255,45,63,.6);transform:rotate(-8deg)}
+.acard b{font-size:20px}.acard i{font-style:normal;font-size:21px}
 
 /* galleria sala */
 .gallery{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:18px;perspective:1400px}
@@ -264,7 +267,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .games{grid-template-columns:repeat(2,1fr)}
   nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,5,5,.96);padding:10px 6vw}
   nav ul.open{display:flex}
-  nav ul a{display:block;padding:14px 0}
+  nav ul a{display:block;padding:16px 0;font-size:18px;border-bottom:1px solid var(--line)}
   .burger{display:block}
   .open-pill{display:none}
   .hero-stats{left:6vw;right:auto;bottom:90px}
@@ -307,7 +310,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .hero-stats{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:34px 5vw 56px}
   .stat{min-width:0;padding:12px 6px;text-align:center;border-radius:12px}
   .stat b{font-size:20px}
-  .stat span{font-size:9px;letter-spacing:.08em;display:block;line-height:1.3}
+  .stat span{font-size:10.5px;font-weight:700;color:#eee;letter-spacing:.04em;display:block;line-height:1.3}
   .scroll-hint{display:none}
   .ticker{margin-top:0}
   .ticker-track{font-size:12px;gap:36px;padding:11px 0}
@@ -590,7 +593,7 @@ const CONFIG = {
     {ico:"🍀",t:"Lotterie & numerici",d:"Gioca ai giochi numerici e alle lotterie (se disponibili in sala).",c1:"#e3001b",c2:"#ffffff",tag:"LOTTO"}
   ],
   news: [
-    {big:true,art:"art1",emoji:"🏟️",date:"DICEMBRE 2026",t:"Nuova area live: maxi schermi per vivere lo sport",d:"Più posti a sedere, schermi grandi e audio dedicato per i big match. Ti aspettiamo in Borgo Palazzo."},
+    {big:true,art:"art1 photo",emoji:"",date:"DICEMBRE 2026",t:"Nuova area live: maxi schermi per vivere lo sport",d:"Più posti a sedere, schermi grandi e audio dedicato per i big match. Ti aspettiamo in Borgo Palazzo."},
     {art:"art2",emoji:"🎮",date:"COMING SOON",t:"Tornei EA Sports FC in sala",d:"Stiamo preparando i primi tornei esports. Seguici sui social per le date.",soon:true},
     {art:"art3",emoji:"🎱",date:"IN SALA",t:"Biliardo per tutti",d:"I tavoli da biliardo ti aspettano: vieni a sfidare gli amici, anche durante le pause di gioco."},
     {art:"art4",emoji:"♥️",date:"COMING SOON",t:"Serate di poker sportivo",d:"Presto le serate di poker sportivo in sala. Chiedi info allo staff.",soon:true},
@@ -610,6 +613,8 @@ const CONFIG = {
     ["♿","Accessibilità","Ingresso accessibile."],
     ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento."]
   ],
+  // Link ufficiale BetLab (lascia vuoto per nasconderlo)
+  betlabUrl: "",
   // Foto della sala (cartella foto/). tall = verticale, wide = orizzontale larga
   foto: [
     {src:"foto/ingresso.webp",t:"Ingresso",cls:"tall"},
@@ -640,9 +645,9 @@ $('#games').innerHTML = CONFIG.giochi.map((g,i)=>`
     <span class="ico">${g.ico}</span><h3>${g.t}</h3><p>${g.d}</p><span class="num">0${i+1}</span>
   </div>`).join('');
 $('#newsGrid').innerHTML = CONFIG.news.map(n=>`
-  <article class="ncard reveal ${n.big?'big':''} ${n.soon?'soon':''}"><div class="art ${n.art}"></div><span class="emoji">${n.emoji}</span>
+  <article class="ncard reveal ${n.big?'big':''} ${n.soon?'soon':''}"><div class="art ${n.art}"></div>${n.emoji?`<span class="emoji">${n.emoji}</span>`:''}
   <span class="date">${n.date}</span><h3>${n.t}</h3><p>${n.d}</p></article>`).join('');
-$('#svcGrid').innerHTML = CONFIG.servizi.map(s=>`<div class="svc reveal"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join('');
+$('#svcGrid').innerHTML = CONFIG.servizi.map(s=>{const link=(/BetLab/.test(s[1])&&CONFIG.betlabUrl)?`<a class="svc-link" href="${CONFIG.betlabUrl}" target="_blank" rel="noopener">Scopri BetLab →</a>`:'';return `<div class="svc reveal"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p>${link}</div>`}).join('');
 $('#gallery').innerHTML = CONFIG.foto.map(f=>`<figure class="ph reveal ${f.cls}"><img src="${f.src}" alt="${f.t} - Big4Play Bergamo" loading="lazy"><span>${f.t}</span></figure>`).join('');
 document.querySelectorAll('.ph').forEach(el=>el.onclick=()=>{$('#lightbox img').src=el.querySelector('img').src;$('#lightbox').classList.add('on')});
 $('#lightbox').onclick=()=>$('#lightbox').classList.remove('on');
