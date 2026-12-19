@@ -143,6 +143,8 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .team{text-align:center}
 .team .crest{width:110px;height:110px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:900 32px Orbitron;background:radial-gradient(circle at 30% 30%,#3a0b10,#0b0606);border:2px solid var(--line);box-shadow:0 0 40px rgba(227,0,27,.35);animation:float 4s ease-in-out infinite}
+.team .crest img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.team .crest{width:130px;height:130px;background:radial-gradient(circle at 30% 30%,#2a2a2a,#0b0b0b)}
 .team:last-child .crest{animation-delay:-2s;box-shadow:0 0 40px rgba(227,0,27,.35)}
 @keyframes float{50%{transform:translateY(-12px)}}
 .team h4{font:700 22px Orbitron}
@@ -198,7 +200,7 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .hours li{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px dashed var(--line);font-size:19px}
 .hours li.today{color:var(--green2);font-weight:700}
 .hours li.today span::before{content:"▶ ";}
-.hours b{font-family:Orbitron;font-size:16px}
+.hours b{font-family:Orbitron;font-size:14px;text-align:right}
 .status-big{display:flex;align-items:center;gap:12px;margin-bottom:24px;font:700 20px Orbitron}
 .map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:430px;position:relative}
 .map iframe{width:100%;height:100%;min-height:430px;border:0;filter:invert(.92) hue-rotate(180deg) saturate(1.4) contrast(.9)}
@@ -308,7 +310,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   <div class="hero-ui">
     <div class="kicker">BERGAMO · VIA BORGO PALAZZO 193</div>
     <h1><span class="hero-mark"><span class="hero-chip"><img src="foto/logo-chip.png" alt=""></span><img class="hero-logo" src="foto/logo-wordmark.png" alt="BIG4PLAY.live"></span><span class="l2">ARENA</span></h1>
-    <p class="hero-sub">La sala Better del Gruppo Lottomatica nel cuore di Bergamo, in Via Borgo Palazzo 193. Sport in diretta sui maxi schermi, scommesse sportive e virtuali, area slot e un ambiente pensato per vivere lo sport insieme.</p>
+    <p class="hero-sub">La sala Better del Gruppo Lottomatica nel cuore di Bergamo, in Via Borgo Palazzo 193. Sport in diretta sui maxi schermi, scommesse sportive e virtuali, area slot, biliardo e bar: un ambiente pensato per vivere lo sport insieme.</p>
     <div class="hero-cta">
       <a href="#orari" class="btn btn-main">📍 Come arrivare</a>
       <a href="#giochi" class="btn btn-ghost">Scopri la sala →</a>
@@ -377,7 +379,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   <div class="sec-head reveal">
     <div class="kicker">SERVIZI</div>
     <h2>Non solo <em>gioco</em></h2>
-    <p>Tutto quello che serve per vivere lo sport in sala, dal bar ai maxi schermi.</p>
+    <p>Tutto quello che serve per vivere lo sport in sala: bar, biliardo, maxi schermi, tablet con BetLab e ritiro pacchi.</p>
   </div>
   <div class="services" id="svcGrid"></div>
 </section>
@@ -388,7 +390,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   <div class="sec-head reveal">
     <div class="kicker">LA SALA</div>
     <h2>Entra nell'<em>arena</em></h2>
-    <p>Area live con maxi schermi, postazioni scommesse, salotti e bar interno. L'ingresso è in Via Borgo Palazzo 193, accanto al supermercato MD.</p>
+    <p>Area live con maxi schermi, postazioni scommesse, salotti, biliardo e bar interno. L'ingresso è in Via Borgo Palazzo 193, accanto al supermercato MD.</p>
   </div>
   <div class="gallery" id="gallery"></div>
 </section>
@@ -405,7 +407,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <div class="panel reveal">
       <div class="status-big"><span class="dot" id="bigDot"></span><span id="bigStatus">—</span></div>
       <ul class="hours" id="hours"></ul>
-      <p style="color:var(--muted);font-size:15px;margin-top:18px">Orari indicativi: da confermare con la sala.</p>
+      <p style="color:var(--muted);font-size:15px;margin-top:18px">Fasce di gioco stabilite dall'<b>Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016</b>: dalle 7:30 alle 9:30, dalle 12:00 alle 14:00 e dalle 19:00 alle 21:00 il gioco con vincita in denaro (slot, VLT e scommesse) è sospeso. Lotto, SuperEnalotto e Totocalcio esclusi.</p>
     </div>
     <div class="map reveal">
       <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Via+Borgo+Palazzo+193,+24125+Bergamo&output=embed" title="Mappa Big4Play Bergamo"></iframe>
@@ -458,15 +460,14 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
    CONFIG: tutto quello che si aggiorna sta qui
    ========================================================= */
 const CONFIG = {
-  // Orari: [apertura, chiusura] in formato 24h. null = chiuso. (DA CONFERMARE)
-  orari: {
-    1:["09:00","24:00"], 2:["09:00","24:00"], 3:["09:00","24:00"], 4:["09:00","24:00"],
-    5:["09:00","24:00"], 6:["09:00","24:00"], 0:["10:00","24:00"]
-  },
+  // Fasce orarie di gioco: Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016 (stop al gioco 7:30-9:30, 12-14, 19-21).
+  // Chiusura serale 24:00 da confermare con la licenza della Questura.
+  fasce: [["09:30","12:00"],["14:00","19:00"],["21:00","24:00"]],
+  apertura:"09:30", chiusura:"24:00",
   // valori di riserva: la partita vera arriva da match.json (aggiornato ogni settimana)
-  match: { casa:"Atalanta", sigla1:"ATA", ospite:"Napoli", sigla2:"NAP",
+  match: { casa:"Atalanta", sigla1:"ATA", logo1:"https://a.espncdn.com/i/teamlogos/soccer/500/105.png", ospite:"Napoli", sigla2:"NAP", logo2:"https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
            data:"2026-12-20T20:45:00+01:00", note:"Serie A · Domenica 20 dicembre, ore 20:45 · In diretta sul maxi schermo principale" },
-  ticker: ["Stasera calcio internazionale sui maxi schermi","Sala climatizzata e Wi-Fi gratuito",
+  ticker: ["Stasera calcio internazionale sui maxi schermi","Sala climatizzata e Wi-Fi gratuito","Biliardo e bar interno","Punto ritiro pacchi",
            "Ingresso riservato ai maggiori di 18 anni","Nuova area live con 12 schermi",
            "Seguici su Instagram @big4play.live","Via Borgo Palazzo 193 · Bergamo"],
   giochi: [
@@ -494,6 +495,9 @@ const CONFIG = {
     ["🛋️","Area relax","Salotti in pelle per sedersi e seguire lo sport sugli schermi."],
     ["💳","Ricarica conto gioco","Ricarica il tuo conto gioco online direttamente in sala."],
     ["🧾","Pagamenti","Pagamento bollette e servizi (se attivo)."],
+    ["🎱","Biliardo","Tavoli da biliardo in sala per sfidare gli amici."],
+    ["📊","BetLab sui tablet","Tablet in sala con BetLab: statistiche, risultati e analisi delle partite a portata di mano."],
+    ["📦","Ritiro pacchi","Punto di ritiro pacchi: fatti spedire qui i tuoi acquisti online e ritirali quando vuoi."],
     ["♿","Accessibilità","Ingresso accessibile."],
     ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento."]
   ],
@@ -531,9 +535,11 @@ $('#gallery').innerHTML = CONFIG.foto.map(f=>`<figure class="ph reveal ${f.cls}"
 document.querySelectorAll('.ph').forEach(el=>el.onclick=()=>{$('#lightbox img').src=el.querySelector('img').src;$('#lightbox').classList.add('on')});
 $('#lightbox').onclick=()=>$('#lightbox').classList.remove('on');
 $('#alerts').innerHTML = CONFIG.avvisi.map(a=>`<div class="alert ${a.cls} reveal"><span class="when">${a.when}</span><div><b>${a.t}</b><p style="color:var(--muted)">${a.d}</p></div></div>`).join('');
+function crest(el,logo,sigla){el.innerHTML=logo?`<img src="${logo}" alt="${sigla}" onerror="this.parentNode.textContent='${sigla}'">`:sigla}
 function renderMatch(){
-  $('#nA').textContent=CONFIG.match.casa;$('#tA').textContent=CONFIG.match.sigla1;
-  $('#nB').textContent=CONFIG.match.ospite;$('#tB').textContent=CONFIG.match.sigla2;
+  const M=CONFIG.match;
+  $('#nA').textContent=M.casa;crest($('#tA'),M.logo1,M.sigla1);
+  $('#nB').textContent=M.ospite;crest($('#tB'),M.logo2,M.sigla2);
   $('#matchNote').textContent=CONFIG.match.note;
 }
 renderMatch();
@@ -545,12 +551,17 @@ const giorni=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì"
 const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function renderHours(){
   const now=new Date(), d=now.getDay(), min=now.getHours()*60+now.getMinutes();
-  const order=[1,2,3,4,5,6,0];
-  $('#hours').innerHTML=order.map(k=>{const o=CONFIG.orari[k];return `<li class="${k===d?'today':''}"><span>${giorni[k]}</span><b>${o?o[0]+' – '+o[1]:'Chiuso'}</b></li>`}).join('');
-  const o=CONFIG.orari[d]; const open=o && min>=toMin(o[0]) && min<toMin(o[1]);
-  const txt= open?`Aperto ora · chiude alle ${o[1]}`:'Chiuso ora';
-  ['#navDot','#bigDot'].forEach(s=>$(s).classList.toggle('on',!!open));
-  $('#navStatus').textContent=open?'Aperto ora':'Chiuso';$('#bigStatus').textContent=txt;
+  const order=[1,2,3,4,5,6,0], F=CONFIG.fasce;
+  const fasceTxt=F.map(f=>f[0]+'–'+f[1]).join(' · ');
+  $('#hours').innerHTML=order.map(k=>`<li class="${k===d?'today':''}"><span>${giorni[k]}</span><b>${fasceTxt}</b></li>`).join('');
+  const inF=F.find(f=>min>=toMin(f[0])&&min<toMin(f[1]));
+  const next=F.find(f=>toMin(f[0])>min);
+  let txt,nav;
+  if(inF){txt=`Aperto ora · gioco attivo fino alle ${inF[1]}`;nav='Aperto ora';}
+  else if(next&&min>=toMin(CONFIG.apertura)){txt=`Pausa gioco per ordinanza · riprende alle ${next[0]}`;nav='Pausa gioco';}
+  else {txt=next?`Chiuso ora · apre alle ${next[0]}`:'Chiuso ora · apre domani alle '+CONFIG.apertura;nav='Chiuso';}
+  ['#navDot','#bigDot'].forEach(s=>$(s).classList.toggle('on',!!inF));
+  $('#navStatus').textContent=nav;$('#bigStatus').textContent=txt;
 }
 renderHours(); setInterval(renderHours,60000);
 
