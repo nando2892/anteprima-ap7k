@@ -122,7 +122,7 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .reveal.in{opacity:1;transform:none}
 
 /* Giochi: card 3D */
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px;perspective:1200px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1200px}
 .gcard{position:relative;height:340px;border-radius:20px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01));border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s ease-out, box-shadow .4s;overflow:hidden;cursor:pointer}
 .gcard::before{content:"";position:absolute;inset:-2px;border-radius:22px;padding:2px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--c1) 80%,var(--c2) 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 4s linear infinite;opacity:.0;transition:opacity .4s}
 .gcard:hover::before{opacity:1}
@@ -261,6 +261,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
 
 /* responsive */
 @media (max-width:980px){
+  .games{grid-template-columns:repeat(2,1fr)}
   nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,5,5,.96);padding:10px 6vw}
   nav ul.open{display:flex}
   nav ul a{display:block;padding:14px 0}
@@ -274,6 +275,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .resp{grid-template-columns:1fr;text-align:center}.eighteen{margin:0 auto}
   .better-badge span{display:none}
 }
+@media (max-width:600px){.games{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -318,7 +320,8 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   </div>
   <div class="hero-stats">
     <div class="stat"><b data-count="12">0</b><span>Maxi schermi</span></div>
-    <div class="stat"><b data-count="600">0</b><span>Eventi al giorno</span></div>
+    <div class="stat"><b>H24</b><span>Sempre aperti</span></div>
+    <div class="stat"><b>🎱</b><span>Biliardo</span></div>
     <div class="stat"><b>18+</b><span>Solo adulti</span></div>
   </div>
   <div class="scroll-hint"></div>
@@ -332,7 +335,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   <div class="sec-head reveal">
     <div class="kicker">COSA TROVI IN SALA</div>
     <h2>Tutti i <em>giochi</em><br>in un'unica arena</h2>
-    <p>Dalle scommesse sportive al live, dai virtuali all'area slot: l'offerta completa dei punti Better Lottomatica, con personale in sala sempre a disposizione.</p>
+    <p>Dalle scommesse sportive al live, dai virtuali all'area slot, fino al biliardo: l'offerta completa dei punti Better Lottomatica, con personale in sala sempre a disposizione.</p>
   </div>
   <div class="games" id="games"></div>
 </section>
@@ -407,7 +410,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <div class="panel reveal">
       <div class="status-big"><span class="dot" id="bigDot"></span><span id="bigStatus">—</span></div>
       <ul class="hours" id="hours"></ul>
-      <p style="color:var(--muted);font-size:15px;margin-top:18px">Fasce di gioco stabilite dall'<b>Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016</b>: dalle 7:30 alle 9:30, dalle 12:00 alle 14:00 e dalle 19:00 alle 21:00 il gioco con vincita in denaro (slot, VLT e scommesse) è sospeso. Lotto, SuperEnalotto e Totocalcio esclusi.</p>
+      <p style="color:var(--muted);font-size:15px;margin-top:18px">La sala è <b>aperta 24 ore su 24</b>. Come stabilito dall'<b>Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016</b>, dalle 7:30 alle 9:30, dalle 12:00 alle 14:00 e dalle 19:00 alle 21:00 il gioco con vincita in denaro (slot, VLT e scommesse) è sospeso: bar, biliardo e maxi schermi restano attivi. Lotto, SuperEnalotto e Totocalcio esclusi.</p>
     </div>
     <div class="map reveal">
       <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Via+Borgo+Palazzo+193,+24125+Bergamo&output=embed" title="Mappa Big4Play Bergamo"></iframe>
@@ -461,20 +464,20 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
    ========================================================= */
 const CONFIG = {
   // Fasce orarie di gioco: Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016 (stop al gioco 7:30-9:30, 12-14, 19-21).
-  // Chiusura serale 24:00 da confermare con la licenza della Questura.
-  fasce: [["09:30","12:00"],["14:00","19:00"],["21:00","24:00"]],
-  apertura:"09:30", chiusura:"24:00",
+  // La sala è aperta H24: il gioco con vincita si ferma solo nelle fasce dell'ordinanza.
+  fasce: [["00:00","07:30"],["09:30","12:00"],["14:00","19:00"],["21:00","24:00"]],
   // valori di riserva: la partita vera arriva da match.json (aggiornato ogni settimana)
   match: { casa:"Atalanta", sigla1:"ATA", logo1:"https://a.espncdn.com/i/teamlogos/soccer/500/105.png", ospite:"Napoli", sigla2:"NAP", logo2:"https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
            data:"2026-12-20T20:45:00+01:00", note:"Serie A · Domenica 20 dicembre, ore 20:45 · In diretta sul maxi schermo principale" },
   ticker: ["Stasera calcio internazionale sui maxi schermi","Sala climatizzata e Wi-Fi gratuito","Biliardo e bar interno","Punto ritiro pacchi",
-           "Ingresso riservato ai maggiori di 18 anni","Nuova area live con 12 schermi",
+           "Aperti H24 in Via Borgo Palazzo 193","Ingresso riservato ai maggiori di 18 anni","Nuova area live con 12 schermi",
            "Seguici su Instagram @big4play.live","Via Borgo Palazzo 193 · Bergamo"],
   giochi: [
     {ico:"⚽",t:"Scommesse sportive",d:"Calcio, tennis, basket e oltre 600 eventi al giorno, prematch e live.",c1:"#e3001b",c2:"#ffffff",tag:"SPORT"},
     {ico:"📺",t:"Live betting",d:"Segui le partite sui maxi schermi e consulta le quote in tempo reale ai terminali.",c1:"#ffffff",c2:"#e3001b",tag:"LIVE"},
     {ico:"🏎️",t:"Virtuali",d:"Calcio, ippica e levrieri virtuali, con eventi ogni pochi minuti.",c1:"#ff2d3f",c2:"#ffffff",tag:"H24"},
     {ico:"🎰",t:"Area slot & VLT",d:"Area dedicata e separata, accessibile solo ai maggiorenni.",c1:"#e3001b",c2:"#8c0012",tag:"18+"},
+    {ico:"🎱",t:"Biliardo",d:"Tavoli da biliardo in sala: sfida gli amici tra una partita e l'altra.",c1:"#ffffff",c2:"#e3001b",tag:"IN SALA"},
     {ico:"🐎",t:"Ippica",d:"Corse italiane e internazionali in diretta.",c1:"#ffffff",c2:"#ff2d3f",tag:"IPPICA"},
     {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
     {ico:"🎮",t:"EA Sports FC",d:"Tornei esports EA Sports FC sui nostri schermi. Presto le prime date.",c1:"#ffffff",c2:"#e3001b",tag:"COMING SOON",soon:true},
@@ -483,7 +486,7 @@ const CONFIG = {
   news: [
     {big:true,art:"art1",emoji:"🏟️",date:"DICEMBRE 2026",t:"Nuova area live: maxi schermi per vivere lo sport",d:"Più posti a sedere, schermi grandi e audio dedicato per i big match. Ti aspettiamo in Borgo Palazzo."},
     {art:"art2",emoji:"🎮",date:"COMING SOON",t:"Tornei EA Sports FC in sala",d:"Stiamo preparando i primi tornei esports. Seguici sui social per le date.",soon:true},
-    {art:"art3",emoji:"🎄",date:"FESTIVITÀ",t:"Orari speciali per le feste",d:"Controlla la bacheca avvisi per le aperture di Natale e Capodanno."},
+    {art:"art3",emoji:"🎱",date:"IN SALA",t:"Biliardo per tutti",d:"I tavoli da biliardo ti aspettano: vieni a sfidare gli amici, anche durante le pause di gioco."},
     {art:"art4",emoji:"♥️",date:"COMING SOON",t:"Serate di poker sportivo",d:"Presto le serate di poker sportivo in sala. Chiedi info allo staff.",soon:true},
     {art:"art5",emoji:"🤝",date:"SEMPRE",t:"Gioco responsabile",d:"Il nostro staff è formato per aiutarti a giocare in modo consapevole."}
   ],
@@ -553,15 +556,14 @@ function renderHours(){
   // ora italiana, qualunque sia il fuso di chi visita
   const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})), d=now.getDay(), min=now.getHours()*60+now.getMinutes();
   const order=[1,2,3,4,5,6,0], F=CONFIG.fasce;
-  const fasceTxt=F.map(f=>f[0]+'–'+f[1]).join(' · ');
-  $('#hours').innerHTML=order.map(k=>`<li class="${k===d?'today':''}"><span>${giorni[k]}</span><b>${fasceTxt}</b></li>`).join('');
+  $('#hours').innerHTML=order.map(k=>`<li class="${k===d?'today':''}"><span>${giorni[k]}</span><b>Aperto H24</b></li>`).join('')
+    +`<li style="border:0;padding-top:20px"><span>Gioco con vincita</span><b>21:00–07:30 · 09:30–12:00 · 14:00–19:00</b></li>`;
   const inF=F.find(f=>min>=toMin(f[0])&&min<toMin(f[1]));
   const next=F.find(f=>toMin(f[0])>min);
-  let txt,nav;
-  if(inF){txt=`Aperto ora · gioco attivo fino alle ${inF[1]}`;nav='Aperto ora';}
-  else if(next&&min>=toMin(CONFIG.apertura)){txt=`Pausa gioco per ordinanza · riprende alle ${next[0]}`;nav='Pausa gioco';}
-  else {txt=next?`Chiuso ora · apre alle ${next[0]}`:'Chiuso ora · apre domani alle '+CONFIG.apertura;nav='Chiuso';}
-  ['#navDot','#bigDot'].forEach(s=>$(s).classList.toggle('on',!!inF));
+  let txt,nav='Aperto H24';
+  if(inF){txt=`Aperto ora · gioco attivo fino alle ${inF[1]==='24:00'?'24:00 e oltre':inF[1]}`;}
+  else {txt=`Aperto ora · pausa gioco per ordinanza fino alle ${next?next[0]:'07:30'} (bar, biliardo e TV sempre attivi)`;}
+  ['#navDot','#bigDot'].forEach(s=>$(s).classList.add('on'));
   $('#navStatus').textContent=nav;$('#bigStatus').textContent=txt;
 }
 renderHours(); setInterval(renderHours,60000);
