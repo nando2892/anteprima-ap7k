@@ -60,7 +60,9 @@ nav.scrolled{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);padding:8px 4
 nav ul{display:flex;gap:34px;list-style:none}
 nav ul a{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16.5px;color:#f0f0f0;text-shadow:0 0 14px rgba(227,0,27,.35);position:relative;transition:color .3s}
 nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .3s}
-nav ul a:hover{color:#ff2d3f}nav ul a:hover::after{width:100%}
+nav ul a:hover{color:#ff2d3f}
+nav ul a{white-space:nowrap}.brand{flex-shrink:0}.brand img{flex-shrink:0;width:auto}.open-pill{white-space:nowrap;flex-shrink:0}
+@media (min-width:981px) and (max-width:1280px){nav ul{gap:20px}nav ul a{font-size:14.5px;letter-spacing:.06em}.open-pill{padding:7px 12px;font-size:13px}}nav ul a:hover::after{width:100%}
 .open-pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:40px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:14px}
 .dot{width:9px;height:9px;border-radius:50%;background:#555;box-shadow:none}
 .dot.on{background:var(--green2);box-shadow:0 0 12px var(--green2);animation:pulse 1.4s infinite}
