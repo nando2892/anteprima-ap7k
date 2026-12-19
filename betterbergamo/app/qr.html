@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Big4Play · QR postazioni da stampare</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<script src="qrcode.js"></script>
+<style>
+body{font-family:Rajdhani,sans-serif;background:#eee;margin:0;padding:20px}
+.bar{max-width:1000px;margin:0 auto 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{font:900 20px Orbitron;margin:0 auto 0 0}
+.bar button{font:700 15px Rajdhani;padding:10px 16px;border-radius:10px;border:0;background:#e3001b;color:#fff;cursor:pointer}
+.grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tag{background:#050505;color:#fff;border-radius:16px;padding:16px;text-align:center;break-inside:avoid;border:3px solid #e3001b}
+.tag img.l{height:34px;margin:0 auto 8px;display:block}
+.tag .q{background:#fff;border-radius:10px;padding:8px;display:inline-block}
+.tag .q img{display:block;width:150px;height:150px;image-rendering:pixelated}
+.tag b{display:block;font:900 22px Orbitron;margin-top:10px}
+.tag small{display:block;font-size:14px;color:#ccc;margin-top:2px}
+.tag .r{font-size:11px;color:#999;margin-top:8px}
+@media print{body{background:#fff;padding:0}.bar{display:none}.grid{gap:8px}}
+</style></head><body>
+<div class="bar"><h1>QR da attaccare su tavoli e postazioni</h1><select id="f"></select><button onclick="print()">🖨️ Stampa</button></div>
+<div class="grid" id="g"></div>
+<script src="config.js"></script>
+<script>
+const base = location.href.replace(/qr\.html.*$/, '');
+const f = document.getElementById('f');
+f.innerHTML = '<option value="">Tutte le zone</option>' + APP.posti.map(p => `<option value="${p.id}">${p.t}</option>`).join('');
+function draw() {
+  const L = APP.posti.filter(p => !f.value || p.id === f.value).flatMap(p => Array.from({length: p.max}, (_, i) => ({p, n: i + 1})));
+  document.getElementById('g').innerHTML = L.map(({p, n}) => {
+    const q = qrcode(0, 'M'); q.addData(`${base}?pos=${p.id}-${n}`); q.make();
+    return `<div class="tag"><img class="l" src="../foto/logo-big4play.png" alt=""><div class="q">${q.createImgTag(5, 0)}</div>
+      <b>${p.ico} ${p.t.toUpperCase()} ${n}</b><small>Inquadra e ordina dal bar: te lo portiamo qui</small><div class="r">18+ · Gioco responsabile · 800 558822</div></div>`;
+  }).join('');
+}
+f.onchange = draw; draw();
+</script></body></html>

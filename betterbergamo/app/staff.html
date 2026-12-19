@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>Big4Play · Area staff ordini</title>
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+main{max-width:1400px;padding-bottom:40px}
+.tabs2{display:flex;gap:8px;margin-bottom:14px}
+.tabs2 button{padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:var(--glass);font-weight:700}
+.tabs2 button.on{background:var(--red);border-color:var(--red2)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col h3{font:900 14px Orbitron;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted)}
+.col h3 span{background:var(--red);color:#fff;border-radius:12px;padding:2px 10px;font-size:13px}
+.oc{background:linear-gradient(160deg,#1a1212,#0c0909);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.oc.fresh{border-color:var(--red2);box-shadow:0 0 22px rgba(227,0,27,.45);animation:blink 1s 3}
+@keyframes blink{50%{box-shadow:0 0 0 rgba(227,0,27,0)}}
+.oc .where{display:flex;align-items:center;gap:10px;font:900 19px Orbitron;line-height:1.1}
+.oc .where small{display:block;font:600 14px Rajdhani;color:var(--muted)}
+.oc .age{margin-left:auto;font:700 14px Orbitron;padding:4px 8px;border-radius:8px;background:#222}
+.oc .age.late{background:var(--red);color:#fff}
+.oc ul{list-style:none;margin:10px 0;font-size:18px;font-weight:600}
+.oc li b{color:var(--red2);margin-right:6px}
+.oc .note{background:#2a1a00;color:#ffd27a;border-radius:8px;padding:6px 10px;font-size:15px;margin-bottom:8px}
+.oc .meta{color:var(--muted);font-size:14px;display:flex;justify-content:space-between}
+.oc .act{display:flex;gap:8px;margin-top:10px}
+.oc .act .btn{margin:0;padding:12px;font-size:13px}
+.oc .act .x{flex:0 0 52px}
+.calls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.call{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;color:#000;font-weight:700;animation:blink 1s infinite}
+.call button{background:#000;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:14px}
+#gate{max-width:340px;margin:12vh auto 0;text-align:center}
+#gate input{text-align:center;font:900 28px Orbitron;letter-spacing:.4em;margin-top:16px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.sw{width:54px;height:30px;border-radius:15px;background:#2a2a2a;position:relative;transition:.2s;flex:0 0 54px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--red)}
+.sw.on::after{left:27px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;font:900 22px Orbitron}
+.stats small{color:var(--muted)}
+@media (max-width:900px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="../foto/logo-big4play.png" alt="Big4Play.live">
+  <span class="pill"><i class="dot"></i>AREA STAFF</span>
+</header>
+
+<main>
+  <div id="gate">
+    <h2 style="justify-content:center">Area staff</h2>
+    <p class="muted">Inserisci il PIN del bar (demo: 1234)</p>
+    <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off">
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="tabs2">
+      <button class="on" data-t="ordini">Ordini</button>
+      <button data-t="menu">Disponibilità menu</button>
+      <button data-t="storico">Storico</button>
+      <button id="snd" style="margin-left:auto">🔔 Suono: attiva</button>
+    </div>
+
+    <div class="calls" id="calls"></div>
+
+    <section id="t-ordini">
+      <div class="stats" id="stats"></div>
+      <div class="board">
+        <div class="col"><h3>Nuovi <span id="c1">0</span></h3><div id="k1"></div></div>
+        <div class="col"><h3>In preparazione <span id="c2">0</span></h3><div id="k2"></div></div>
+        <div class="col"><h3>In consegna <span id="c3">0</span></h3><div id="k3"></div></div>
+      </div>
+    </section>
+
+    <section id="t-menu" class="hidden">
+      <p class="muted" style="margin-bottom:10px">Spegni un prodotto quando finisce: sparisce subito dall'app dei clienti.</p>
+      <div class="card" id="menuAdm"></div>
+    </section>
+
+    <section id="t-storico" class="hidden">
+      <div class="card" id="hist"></div>
+      <button class="btn ghost" id="clear" style="max-width:320px">Archivia consegnati</button>
+    </section>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const eur = n => '€ ' + n.toFixed(2).replace('.', ',');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = t => (APP.posti.find(p => p.id === t) || {}).ico || '📍';
+const hm = t => new Date(t).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+
+/* PIN (solo prototipo: nel sistema vero ci sarà un login staff) */
+if (sessionStorage.b4pStaff) unlock();
+$('#pin').oninput = e => { if (e.target.value === APP.pinStaff) { sessionStorage.b4pStaff = 1; unlock() } };
+function unlock() { $('#gate').classList.add('hidden'); $('#app').classList.remove('hidden'); render() }
+
+/* tab */
+$$('[data-t]').forEach(b => b.onclick = () => {
+  $$('[data-t]').forEach(x => x.classList.toggle('on', x === b));
+  ['ordini','menu','storico'].forEach(t => $('#t-' + t).classList.toggle('hidden', t !== b.dataset.t));
+});
+
+/* suono nuovi ordini (WebAudio, serve un tocco per sbloccarlo) */
+let ac = null;
+$('#snd').onclick = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); beep(); $('#snd').textContent = '🔔 Suono attivo' };
+function beep() {
+  if (!ac) return;
+  [0, .18, .36].forEach((d, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = [880, 1175, 1568][i]; o.connect(g); g.connect(ac.destination);
+    g.gain.setValueAtTime(.0001, ac.currentTime + d); g.gain.exponentialRampToValueAtTime(.3, ac.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d + .16);
+    o.start(ac.currentTime + d); o.stop(ac.currentTime + d + .18) });
+}
+
+const NEXT = { nuovo: ['preparazione', '☕ Preparo'], preparazione: ['consegna', '🏃 Porto'], consegna: ['consegnato', '✅ Consegnato'] };
+let seen = new Set(JSON.parse(sessionStorage.b4pSeen || '[]')), seenCalls = new Set(), first = true;
+
+function card(o) {
+  const min = Math.floor((Date.now() - o.at) / 6e4);
+  const fresh = !seen.has(o.id) && !first;
+  return `<div class="oc ${fresh ? 'fresh' : ''}">
+    <div class="where"><span style="font-size:26px">${ico(o.tipo)}</span><div>${esc(o.posto)}<small>${o.code}${o.nome ? ' · ' + esc(o.nome) : ''}</small></div>
+      <span class="age ${min >= 8 ? 'late' : ''}">${min}'</span></div>
+    <ul>${o.righe.map(r => `<li><b>${r.q}×</b>${esc(r.t)}</li>`).join('')}</ul>
+    ${o.note ? `<div class="note">📝 ${esc(o.note)}</div>` : ''}
+    <div class="meta"><span>${hm(o.at)} · ${o.pay === 'contanti' ? '💶 contanti' : '💳 carta'}</span><b style="color:#fff">${eur(o.totale)}</b></div>
+    <div class="act"><button class="btn" data-next="${o.id}">${NEXT[o.status][1]}</button>${o.status === 'nuovo' ? `<button class="btn ghost x" data-x="${o.id}" title="Annulla">✕</button>` : ''}</div>
+  </div>`;
+}
+
+function render() {
+  if ($('#app').classList.contains('hidden')) return;
+  const all = Store.orders(), live = all.filter(o => NEXT[o.status]);
+  const newOnes = live.filter(o => o.status === 'nuovo' && !seen.has(o.id));
+  if (newOnes.length && !first) beep();
+
+  [['nuovo','k1','c1'],['preparazione','k2','c2'],['consegna','k3','c3']].forEach(([s, k, c]) => {
+    const L = live.filter(o => o.status === s).sort((a, b) => a.at - b.at);
+    $('#' + k).innerHTML = L.length ? L.map(card).join('') : '<div class="empty">Nessun ordine</div>';
+    $('#' + c).textContent = L.length;
+  });
+  live.forEach(o => seen.add(o.id)); sessionStorage.b4pSeen = JSON.stringify([...seen]); first = false;
+
+  const done = all.filter(o => o.status === 'consegnato');
+  const avg = done.length ? Math.round(done.reduce((s, o) => s + ((o.log.consegnato || o.at) - o.at), 0) / done.length / 6e4) : 0;
+  $('#stats').innerHTML = `<div><b>${live.length}</b><small>Aperti</small></div><div><b>${done.length}</b><small>Consegnati</small></div><div><b>${avg}'</b><small>Tempo medio</small></div>`;
+
+  const calls = Store.calls();
+  if (calls.some(c => !seenCalls.has(c.id))) beep();
+  calls.forEach(c => seenCalls.add(c.id));
+  $('#calls').innerHTML = calls.map(c => `<div class="call">🙋 ${esc(c.posto)} · ${esc(c.why)}${c.nome ? ' · ' + esc(c.nome) : ''} <small>${hm(c.at)}</small><button data-call="${c.id}">Fatto</button></div>`).join('');
+
+  const off = new Set(Store.soldOut());
+  $('#menuAdm').innerHTML = APP.menu.map(c => `<span class="lbl">${c.ico} ${esc(c.cat)}</span>` + c.items.map(i => `<div class="mrow"><span>${esc(i.t)}</span><button class="sw ${off.has(i.id) ? '' : 'on'}" data-sw="${i.id}" aria-label="Disponibile"></button></div>`).join('')).join('');
+
+  const hist = all.filter(o => !NEXT[o.status]).sort((a, b) => b.at - a.at);
+  $('#hist').innerHTML = hist.length ? hist.map(o => `<div class="row"><span>${o.code} · ${esc(o.posto)} · ${o.righe.map(r => r.q + '× ' + esc(r.t)).join(', ')}</span><b>${o.status === 'annullato' ? 'annullato' : eur(o.totale)}</b></div>`).join('') : '<p class="muted">Ancora nessun ordine chiuso.</p>';
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.next) { const o = Store.orders().find(x => x.id === t.dataset.next); Store.setStatus(o.id, NEXT[o.status][0]) }
+  if (t.dataset.x && confirmCancel(t)) Store.setStatus(t.dataset.x, 'annullato');
+  if (t.dataset.call) Store.closeCall(t.dataset.call);
+  if (t.dataset.sw) Store.toggleSoldOut(t.dataset.sw);
+  if (t.id === 'clear') Store.clearDone();
+});
+/* doppio tocco per annullare, senza finestre di conferma */
+function confirmCancel(b) { if (b.dataset.armed) return true; b.dataset.armed = 1; b.textContent = 'Sicuro?'; b.style.flexBasis = '100px'; setTimeout(() => { delete b.dataset.armed; b.textContent = '✕'; b.style.flexBasis = '' }, 2500); return false }
+
+Store.subscribe(render);
+setInterval(render, 4000); // aggiorna i minuti e fa da riserva alla sincronizzazione
+</script>
+</body>
+</html>
