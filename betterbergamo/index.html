@@ -728,7 +728,7 @@ const CONFIG = {
     {ico:"🎰",t:"Area slot & VLT",img:"foto/slot.webp",d:"Area dedicata e separata, accessibile solo ai maggiorenni.",c1:"#e3001b",c2:"#8c0012",tag:"18+"},
     {ico:"🎱",t:"Biliardo",img:"foto/biliardo-2.webp",d:"Tavoli da biliardo in sala: sfida gli amici tra una partita e l'altra.",c1:"#ffffff",c2:"#e3001b",tag:"IN SALA"},
     {ico:"🐎",t:"Ippica",img:"https://upload.wikimedia.org/wikipedia/commons/5/5b/Horse_racing_in_Hong_Kong_2_-_Silks_at_Speed_by_Ricky_Kwok.jpg",d:"Corse italiane e internazionali in diretta.",c1:"#ffffff",c2:"#ff2d3f",tag:"IPPICA"},
-    {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",img:"foto/poker.webp",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
+    {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",pos:"92% 50%",img:"foto/poker.webp",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
     {ico:"🎮",t:"EA Sports FC",d:"Tornei esports EA Sports FC sui nostri schermi. Presto le prime date.",c1:"#ffffff",c2:"#e3001b",tag:"COMING SOON",soon:true},
     {ico:"🍀",t:"Lotterie & numerici",d:"Gioca ai giochi numerici e alle lotterie (se disponibili in sala).",c1:"#e3001b",c2:"#ffffff",tag:"LOTTO"}
   ],
@@ -833,7 +833,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   bar.innerHTML=G.map(()=>'<i></i>').join('');const bars=[...bar.children];let cur=-1,timer,hover=false;
   const show=i=>{if(i===cur)return;cur=i;const g=G[i];st.classList.add('swap');
     rows.forEach((r,k)=>r.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.classList.remove('on');if(k===i){void b.offsetWidth;b.classList.add('on')}});
-    setTimeout(()=>{const bg=st.querySelector('.gs-bg');bg.className='gs-bg'+(g.img?'':' pattern');bg.style.backgroundImage=g.img?`url(${g.img})`:'';
+    setTimeout(()=>{const bg=st.querySelector('.gs-bg');bg.className='gs-bg'+(g.img?'':' pattern');bg.style.backgroundImage=g.img?`url(${g.img})`:'';bg.style.backgroundPosition=g.pos||'';
       st.querySelector('.gs-num').textContent='0'+(i+1);st.querySelector('.gs-ico').innerHTML=g.ico;st.querySelector('.gs-tag').textContent=g.tag;
       st.querySelector('h3').textContent=g.t;st.querySelector('p').textContent=g.d;st.classList.toggle('soon',!!g.soon);st.classList.remove('swap')},cur<0?0:280)};
   const next=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!hover)show((cur+1)%G.length);next()},5000)};
