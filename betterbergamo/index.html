@@ -179,7 +179,6 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .ncard h3{font:700 24px Orbitron;margin:10px 0 8px;line-height:1.2}
 .ncard.big h3{font-size:34px}
 .ncard p{color:#c3c6e0}
-.art1.photo{background:linear-gradient(to top,rgba(5,5,5,.95) 12%,rgba(5,5,5,.35) 55%,rgba(5,5,5,.1)),url(foto/sala.webp) center/cover no-repeat}
 .art1{background:radial-gradient(circle at 70% 30%,rgba(255,45,63,.55),transparent 40%),radial-gradient(circle at 20% 80%,rgba(140,0,18,.8),transparent 50%),linear-gradient(to top,#050505 10%,transparent 70%),#1a0306}
 .art2{background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#1c1c1c}
 .art3{background:radial-gradient(circle at 30% 20%,rgba(227,0,27,.6),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#160405}
@@ -344,6 +343,39 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
 
 @media (max-width:980px){.svc-wrap{grid-template-columns:1fr;gap:26px}.svc-photo{position:relative;top:auto;height:300px}.services{grid-template-columns:1fr 1fr;column-gap:32px}}
 @media (max-width:760px){.services{grid-template-columns:1fr}}
+
+/* ===== REGISTRATI ===== */
+.btn-reg{background:#fff;color:#e3001b;box-shadow:0 0 0 2px #e3001b inset,0 0 34px rgba(255,45,63,.55);animation:regPulse 2.4s ease-in-out infinite}
+.btn-reg:hover{background:#e3001b;color:#fff}
+@keyframes regPulse{50%{box-shadow:0 0 0 2px #e3001b inset,0 0 60px rgba(255,45,63,.9)}}
+.nav-reg{position:relative;flex-shrink:0;margin-left:14px;padding:9px 16px;border-radius:40px;font:700 12px Orbitron;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#e3001b,#ff2d3f);box-shadow:0 0 22px rgba(227,0,27,.6);white-space:nowrap;overflow:hidden}
+.nav-reg::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+.reg-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 20px 10px 10px;border-radius:50px;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,45,63,.6);font:700 13px Orbitron;letter-spacing:.1em;text-transform:uppercase;color:#fff;box-shadow:0 10px 40px rgba(227,0,27,.45);transform:translateY(120px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .4s}
+.reg-fab.show{transform:none;opacity:1}
+.reg-fab img{width:34px;height:34px;animation:spin 4s linear infinite}
+.reg-fab::before{content:"";position:absolute;inset:-6px;border-radius:50px;border:2px solid rgba(255,45,63,.6);animation:ring 2s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(.92);opacity:1}to{transform:scale(1.18);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#registrati{padding:110px 6vw;overflow:hidden;background:radial-gradient(ellipse at 20% 50%,rgba(227,0,27,.35),transparent 60%),#070707;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reg-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.reg-wrap h2{margin:14px 0 18px}
+.reg-wrap p{color:#d8d8d8;font-size:19px;max-width:560px}
+.reg-steps{list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:st}
+.reg-steps li{counter-increment:st;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.reg-steps li::before{content:counter(st);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font:900 22px Orbitron;color:#fff;background:radial-gradient(circle,#ff2d3f,#8c0012);box-shadow:0 0 26px rgba(227,0,27,.6)}
+.reg-steps b{display:block;font:700 16px Orbitron;text-transform:uppercase}
+.reg-steps span{color:var(--muted);font-size:16px}
+.reg-note{margin-top:18px;font-size:13px!important;color:var(--muted)!important}
+.reg-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.reg-bigchip{position:absolute;right:-120px;top:50%;width:420px;opacity:.07;transform:translateY(-50%);animation:spin 30s linear infinite;pointer-events:none}
+@media (max-width:980px){.reg-wrap{grid-template-columns:1fr;gap:30px}.nav-reg{display:none}}
+@media (max-width:760px){#registrati{padding:70px 18px}.reg-wrap p{font-size:16px}.reg-fab{right:12px;bottom:12px;font-size:11px;padding:8px 16px 8px 8px}.reg-fab img{width:28px;height:28px}.reg-cta .btn{width:100%;justify-content:center}}
+/* ===== ANIMAZIONI ===== */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8c0012,#ff2d3f,#fff);box-shadow:0 0 14px #ff2d3f;z-index:70;pointer-events:none}
+.rw{display:inline-block;white-space:nowrap}.rl{display:inline-block;text-align:center}
+.rl.spin{color:#ff2d3f;text-shadow:0 0 18px rgba(255,45,63,.9);filter:blur(.4px)}
+.chipfx{position:fixed;width:34px;height:34px;pointer-events:none;z-index:80;will-change:transform,opacity}
 /* cursore glow */
 #cursor{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,45,63,.08),transparent 60%);transform:translate(-50%,-50%);mix-blend-mode:screen}
 
@@ -497,6 +529,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <li><a href="#avvisi">Avvisi</a></li>
   </ul>
   <div class="open-pill"><span class="dot" id="navDot"></span><span id="navStatus">—</span></div>
+  <a class="nav-reg js-reg" href="#registrati">Registrati</a>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
 </nav>
 
@@ -510,6 +543,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <div class="hero-cta">
       <a href="#orari" class="btn btn-main">📍 Come arrivare</a>
       <a href="#giochi" class="btn btn-ghost">Scopri la sala →</a>
+      <a href="#registrati" class="btn btn-reg js-reg">★ Registrati qui</a>
     </div>
   <div class="hero-stats">
       <div class="stat"><b data-count="12">0</b><span>Maxi schermi</span></div>
@@ -590,6 +624,25 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
 </section>
 <div id="lightbox"><img alt=""></div>
 
+<!-- ============ REGISTRATI ============ -->
+<section id="registrati">
+  <img class="reg-bigchip" src="foto/logo-chip.png" alt="">
+  <div class="reg-wrap">
+    <div class="reveal">
+      <div class="kicker">CONTO GIOCO LOTTOMATICA</div>
+      <h2>Registrati<br><em>con la tua sala</em></h2>
+      <p>Apri il tuo conto di gioco su Lottomatica tramite Big4Play.live: resti collegato alla sala e il nostro staff ti aiuta di persona per verifica del documento, ricariche e prelievi.</p>
+      <div class="reg-cta"><a href="#" class="btn btn-main js-reg">★ Registrati qui</a><a href="#orari" class="btn btn-ghost">Vieni in sala →</a></div>
+      <p class="reg-note">Registrazione riservata ai maggiori di 18 anni. Il gioco può causare dipendenza patologica: gioca con responsabilità.</p>
+    </div>
+    <ol class="reg-steps reveal">
+      <li><div><b>Registrati online</b><span>Dal tasto "Registrati qui", in pochi minuti.</span></div></li>
+      <li><div><b>Verifica il documento</b><span>Online oppure al banco della sala, con il nostro aiuto.</span></div></li>
+      <li><div><b>Ricarica e preleva in sala</b><span>Al banco Better di Via Borgo Palazzo 193, H24.</span></div></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ ORARI + MAPPA ============ -->
 <section id="orari">
   <div class="grid-bg"></div>
@@ -631,12 +684,16 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   </div>
 </section>
 
+<a class="reg-fab js-reg" href="#" id="regFab"><img src="foto/logo-chip.png" alt="">Registrati qui</a>
+<div id="scrollbar"></div>
+
 <footer>
   <div class="foot">
     <div class="brand">
       <img class="b4p" src="foto/logo-big4play.png" alt="Big4Play.live">
       <span class="sep"></span><span class="better-badge"><img src="foto/logo-better.png" alt="Better · è Lottomatica"><span>PUNTO VENDITA BETTER<br>GRUPPO LOTTOMATICA</span></span>
     </div>
+    <a class="btn btn-reg js-reg" href="#" style="padding:12px 22px;font-size:12px">★ Registrati qui</a>
     <div class="social">
       <a href="https://www.instagram.com/big4play.live" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
       <a href="https://www.facebook.com/share/1AUVb2UgD5/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
@@ -664,13 +721,13 @@ const CONFIG = {
            "Aperti H24 in Via Borgo Palazzo 193","Ingresso riservato ai maggiori di 18 anni","Nuova area live con 12 schermi",
            "Seguici su Instagram @big4play.live","Via Borgo Palazzo 193 · Bergamo"],
   giochi: [
-    {ico:"⚽",t:"Scommesse sportive",img:"foto/banco.webp",d:"Calcio, tennis, basket e oltre 600 eventi al giorno, prematch e live.",c1:"#e3001b",c2:"#ffffff",tag:"SPORT"},
+    {ico:"⚽",t:"Scommesse sportive",img:"foto/terminali.webp",d:"Calcio, tennis, basket e oltre 600 eventi al giorno, prematch e live.",c1:"#e3001b",c2:"#ffffff",tag:"SPORT"},
     {ico:"📺",t:"Live betting",img:"foto/postazioni.webp",d:"Segui le partite sui maxi schermi e consulta le quote in tempo reale ai terminali.",c1:"#ffffff",c2:"#e3001b",tag:"LIVE"},
     {ico:"🏎️",t:"Virtuali",img:"foto/area-live.webp",d:"Calcio, ippica e levrieri virtuali, con eventi ogni pochi minuti.",c1:"#ff2d3f",c2:"#ffffff",tag:"H24"},
     {ico:"🎰",t:"Area slot & VLT",img:"foto/slot.webp",d:"Area dedicata e separata, accessibile solo ai maggiorenni.",c1:"#e3001b",c2:"#8c0012",tag:"18+"},
     {ico:"🎱",t:"Biliardo",img:"foto/biliardo-2.webp",d:"Tavoli da biliardo in sala: sfida gli amici tra una partita e l'altra.",c1:"#ffffff",c2:"#e3001b",tag:"IN SALA"},
-    {ico:"🐎",t:"Ippica",img:"foto/sala.webp",d:"Corse italiane e internazionali in diretta.",c1:"#ffffff",c2:"#ff2d3f",tag:"IPPICA"},
-    {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
+    {ico:"🐎",t:"Ippica",img:"foto/bar-schermi.webp",d:"Corse italiane e internazionali in diretta.",c1:"#ffffff",c2:"#ff2d3f",tag:"IPPICA"},
+    {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",img:"foto/poker.webp",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
     {ico:"🎮",t:"EA Sports FC",d:"Tornei esports EA Sports FC sui nostri schermi. Presto le prime date.",c1:"#ffffff",c2:"#e3001b",tag:"COMING SOON",soon:true},
     {ico:"🍀",t:"Lotterie & numerici",d:"Gioca ai giochi numerici e alle lotterie (se disponibili in sala).",c1:"#e3001b",c2:"#ffffff",tag:"LOTTO"}
   ],
@@ -682,19 +739,22 @@ const CONFIG = {
     {art:"art5",emoji:"🤝",date:"SEMPRE",t:"Gioco responsabile",d:"Il nostro staff è formato per aiutarti a giocare in modo consapevole."}
   ],
   servizi: [
-    ["📺","Maxi schermi","Sport in diretta su tutti gli schermi della sala.","foto/postazioni.webp"],
-    ["📶","Wi-Fi gratuito","Connessione veloce per tutti i clienti.","foto/sala-tavoli.webp"],
-    ["❄️","Sala climatizzata","Ambiente confortevole tutto l'anno.","foto/sala.webp"],
+    ["📺","Maxi schermi","Sport in diretta su tutti gli schermi della sala."],
+    ["📶","Wi-Fi gratuito","Connessione veloce per tutti i clienti."],
+    ["❄️","Sala climatizzata","Ambiente confortevole tutto l'anno."],
     ["🍸","Bar","Bar interno con caffetteria, bevande e tavolini per guardare le partite.","foto/bar.webp"],
     ["🛋️","Area relax","Salotti in pelle per sedersi e seguire lo sport sugli schermi.","foto/relax.webp"],
-    ["💳","Ricarica conto gioco","Ricarica il tuo conto gioco online direttamente in sala.","foto/banco.webp"],
-    ["🧾","Pagamenti","Pagamento bollette e servizi (se attivo).","foto/accoglienza.webp"],
-    ["🎱","Biliardo","Tavoli da biliardo in sala per sfidare gli amici.","foto/biliardo-2.webp"],
-    ["📊","BetLab sui tablet","Tablet in sala con BetLab: statistiche, risultati e analisi delle partite a portata di mano.","foto/area-live.webp"],
+    ["💳","Ricarica conto gioco","Ricarica il tuo conto gioco online direttamente in sala.","foto/corridoio.webp"],
+    ["🧾","Pagamenti","Pagamento bollette e servizi (se attivo)."],
+    ["🎱","Biliardo","Tavoli da biliardo in sala per sfidare gli amici.","foto/biliardo.webp"],
+    ["📊","BetLab sui tablet","Tablet in sala con BetLab: statistiche, risultati e analisi delle partite a portata di mano."],
     ["📦","Ritiro pacchi","Punto di ritiro pacchi: fatti spedire qui i tuoi acquisti online e ritirali quando vuoi.","foto/bancone.webp"],
-    ["♿","Accessibilità","Ingresso accessibile.","foto/ingresso.webp"],
-    ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento.","foto/accoglienza.webp"]
+    ["♿","Accessibilità","Ingresso accessibile."],
+    ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento."]
   ],
+  // Link di registrazione Lottomatica della sala (link affiliato di Nando): incollalo qui tra le virgolette.
+  // Finché è vuoto, i tasti "Registrati qui" aprono il sito Lottomatica.
+  registratiUrl: "",
   // Link ufficiale BetLab (lascia vuoto per nasconderlo)
   betlabUrl: "https://app.betlabhubapp.digital",
   // Foto della sala (cartella foto/). tall = verticale, wide = orizzontale larga
@@ -702,18 +762,10 @@ const CONFIG = {
     {src:"foto/ingresso.webp",t:"Ingresso",cls:"tall"},
     {src:"foto/sala.webp",t:"La sala",cls:"big"},
     {src:"foto/sala-tavoli.webp",t:"Tavoli e red carpet",cls:"tall"},
-    {src:"foto/postazioni.webp",t:"Postazioni scommesse",cls:""},
-    {src:"foto/bar.webp",t:"Il bar",cls:""},
-    {src:"foto/area-live.webp",t:"Area live",cls:""},
-    {src:"foto/relax.webp",t:"Area relax",cls:""},
-    {src:"foto/banco.webp",t:"Banco Better",cls:""},
     {src:"foto/accoglienza.webp",t:"Accoglienza",cls:""},
-    {src:"foto/bar-schermi.webp",t:"Bar e maxi schermi",cls:""},
-    {src:"foto/bancone.webp",t:"Bancone",cls:""},
-    {src:"foto/biliardo-2.webp",t:"Sala biliardo",cls:""},
-    {src:"foto/biliardo.webp",t:"Biliardo",cls:""},
-    {src:"foto/slot.webp",t:"Area slot & VLT",cls:""},
-    {src:"foto/slot-2.webp",t:"Area slot & VLT",cls:""}
+    {src:"foto/banco.webp",t:"Banco Better",cls:""},
+    {src:"foto/slot-2.webp",t:"Area slot & VLT",cls:""},
+    {src:"foto/slot-3.webp",t:"Area slot & VLT",cls:""}
   ],
   avvisi: [
     {cls:"",when:"24-26 DIC",t:"Orari natalizi",d:"Nei giorni di festa gli orari possono variare: chiedi in sala o controlla Instagram."},
@@ -797,17 +849,39 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     st.style.transform=`perspective(1400px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;st.style.setProperty('--mx',x*100+'%');st.style.setProperty('--my',y*100+'%')});
   st.addEventListener('mouseleave',()=>st.style.transform='');
   show(0);next();})();
-/* foto servizi: ogni servizio mostra la sua foto */
-(()=>{const box=$('#svcPhoto'),S=CONFIG.servizi,items=[...document.querySelectorAll('.svc')];
-  box.innerHTML=S.map(x=>`<figure class="sp" style="background-image:url(${x[3]||'foto/sala.webp'})"><figcaption><b>${x[0]} ${x[1]}</b><span>${x[2]}</span></figcaption></figure>`).join('')+'<div class="sp-dots">'+S.map(()=>'<i></i>').join('')+'</div>';
+/* foto servizi: le voci con foto mostrano la loro (nessuna foto ripetuta nel sito) */
+(()=>{const box=$('#svcPhoto'),S=CONFIG.servizi,items=[...document.querySelectorAll('.svc')],P=[];
+  S.forEach((x,i)=>{if(x[3])P.push(i)});
+  box.innerHTML=P.map(i=>`<figure class="sp" style="background-image:url(${S[i][3]})"><figcaption><b>${S[i][0]} ${S[i][1]}</b><span>${S[i][2]}</span></figcaption></figure>`).join('')+'<div class="sp-dots">'+P.map(()=>'<i></i>').join('')+'</div>';
   const sp=[...box.querySelectorAll('.sp')],dots=[...box.querySelectorAll('.sp-dots i')];let k=-1,t,hold=false;
-  const go=i=>{if(i===k)return;k=i;[sp,dots,items].forEach(L=>L.forEach((e,j)=>e.classList.toggle('on',j===i)))};
+  const show=n=>{k=n;sp.forEach((e,j)=>e.classList.toggle('on',j===n));dots.forEach((e,j)=>e.classList.toggle('on',j===n))};
+  const act=i=>{items.forEach((e,j)=>e.classList.toggle('on',j===i));const n=P.indexOf(i);if(n>=0&&n!==k)show(n)};
   const mob=()=>innerWidth<=760;
-  const loop=()=>{clearInterval(t);t=setInterval(()=>{if(!hold&&!mob())go((k+1)%S.length)},4000)};
-  items.forEach((el,i)=>{el.addEventListener('mouseenter',()=>{hold=true;go(i)});el.addEventListener('mouseleave',()=>{hold=false;loop()});el.addEventListener('click',()=>go(i))});
-  dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);loop()}));
-  addEventListener('scroll',()=>{if(!mob())return;const y=box.getBoundingClientRect().bottom+40;let best=-1;items.forEach((el,i)=>{if(el.getBoundingClientRect().top<y)best=i});if(best>=0)go(best)},{passive:true});
-  go(0);loop();})();
+  const loop=()=>{clearInterval(t);t=setInterval(()=>{if(!hold&&!mob())act(P[(k+1)%P.length])},4000)};
+  items.forEach((el,i)=>{el.addEventListener('mouseenter',()=>{hold=true;act(i)});el.addEventListener('mouseleave',()=>{hold=false;loop()});el.addEventListener('click',()=>act(i))});
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{act(P[n]);loop()}));
+  addEventListener('scroll',()=>{if(!mob())return;const y=box.getBoundingClientRect().bottom+40;let best=-1;items.forEach((el,i)=>{if(el.getBoundingClientRect().top<y)best=i});if(best>=0)act(best)},{passive:true});
+  act(P[0]);loop();})();
+/* tasti Registrati */
+(()=>{const url=CONFIG.registratiUrl||'https://www.lottomatica.it/';
+  document.querySelectorAll('.js-reg').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener sponsored';a.addEventListener('click',e=>chipBurst(e.clientX,e.clientY))});
+  const fab=$('#regFab'),reg=$('#registrati');
+  addEventListener('scroll',()=>{const r=reg.getBoundingClientRect();fab.classList.toggle('show',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});})();
+/* esplosione di chip */
+function chipBurst(x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<14;i++){const c=document.createElement('img');c.src='foto/logo-chip.png';c.className='chipfx';c.style.left=(x-17)+'px';c.style.top=(y-17)+'px';document.body.appendChild(c);
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*160,dx=Math.cos(a)*d,dy=Math.sin(a)*d-60;
+    c.animate([{transform:'translate(0,0) scale(.4) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+220}px) scale(${.7+Math.random()*.6}) rotate(${(Math.random()-.5)*900}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>c.remove()}}
+/* barra di avanzamento */
+(()=>{const b=$('#scrollbar');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;b.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})})();
+/* titoli a rulli di slot */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789★♣♥';
+  const prep=h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(wd=>{if(!wd)return;if(!wd.trim()){f.appendChild(document.createTextNode(wd));return}const w=document.createElement('span');w.className='rw';[...wd].forEach(ch=>{const sp=document.createElement('span');sp.className='rl';sp.textContent=ch;sp.dataset.c=ch;w.appendChild(sp)});f.appendChild(w)});n.replaceWith(f)})};
+  const roll=h=>{const L=[...h.querySelectorAll('.rl')];L.forEach(sp=>{sp.style.width=sp.getBoundingClientRect().width+'px'});
+    L.forEach((sp,i)=>{const end=performance.now()+350+i*45;sp.classList.add('spin');const tick=()=>{if(performance.now()>=end){sp.textContent=sp.dataset.c;sp.classList.remove('spin');return}sp.textContent=CH[Math.random()*CH.length|0];setTimeout(tick,55)};tick()})};
+  const hs=[...document.querySelectorAll('section h2')];
+  document.fonts.ready.then(()=>{hs.forEach(prep);const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){roll(e.target);o.unobserve(e.target)}}),{threshold:.6});hs.forEach(h=>o.observe(h))});})();
 document.querySelectorAll('.gcard').forEach(c=>{
   c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.transform=`rotateY(${(x-.5)*22}deg) rotateX(${(.5-y)*22}deg) scale(1.03)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
