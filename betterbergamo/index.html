@@ -188,14 +188,24 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .ncard .emoji{position:absolute;top:22px;right:24px;font-size:54px;z-index:1;animation:float 5s ease-in-out infinite}
 
 /* Servizi */
-.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.svc{padding:28px;border-radius:18px;border:1px solid var(--line);background:var(--glass);position:relative;overflow:hidden;transition:border-color .3s, transform .3s}
-.svc:hover{border-color:var(--green2);transform:translateY(-4px)}
-.svc .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,rgba(227,0,27,.25),rgba(227,0,27,.25));border:1px solid var(--line);margin-bottom:18px}
-.svc h4{font:700 18px Orbitron;text-transform:uppercase}
-.svc p{color:var(--muted);font-size:16px;margin-top:6px}
-.svc::after{content:"";position:absolute;width:140px;height:140px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(var(--green2),transparent 70%);opacity:0;transition:opacity .4s}
-.svc:hover::after{opacity:.25}
+.svc-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;align-items:start}
+.svc-photo{position:sticky;top:110px;height:560px;border-radius:24px;overflow:hidden;background:url(foto/bar-schermi.webp) center/cover;box-shadow:0 40px 120px -40px rgba(227,0,27,.55)}
+.svc-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 35%,rgba(5,5,5,.92)),linear-gradient(90deg,rgba(227,0,27,.35),transparent 65%)}
+.svc-photo div{position:absolute;left:28px;right:28px;bottom:26px}
+.svc-photo b{display:block;font:900 34px/1.05 Orbitron;text-transform:uppercase}
+.svc-photo span{display:block;margin-top:10px;color:#ddd;font-size:17px}
+.services{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;counter-reset:svc}
+.svc{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 0 22px;border-top:1px solid var(--line);counter-increment:svc}
+.svc::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--green2);box-shadow:0 0 12px var(--green2);transition:width .5s}
+.svc:hover::before{width:100%}
+.svc::after{content:counter(svc,decimal-leading-zero);position:absolute;right:0;top:22px;font:700 12px Orbitron;color:#4a4a4a;letter-spacing:.1em;transition:color .3s}
+.svc:hover::after{color:var(--green2)}
+.svc .ic{grid-row:span 3;font-size:30px;line-height:1;padding-top:2px;filter:drop-shadow(0 0 14px rgba(227,0,27,.7));transition:transform .35s}
+.svc:hover .ic{transform:scale(1.15) rotate(-6deg)}
+.svc h4{font:700 18px Orbitron;text-transform:uppercase;letter-spacing:.03em;padding-right:34px;transition:color .3s}
+.svc:hover h4{color:#ff2d3f}
+.svc p{color:var(--muted);font-size:16px;margin-top:6px;line-height:1.45}
+.svc .svc-link{justify-self:start}
 
 /* Orari + mappa */
 .info{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
@@ -326,6 +336,8 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .grow .acard{width:20px;height:28px;border-radius:4px}.grow .acard b{font-size:10px}.grow .acard i{font-size:10px}
 }
 
+@media (max-width:980px){.svc-wrap{grid-template-columns:1fr;gap:26px}.svc-photo{position:relative;top:auto;height:300px}.services{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media (max-width:760px){.services{grid-template-columns:1fr}}
 /* cursore glow */
 #cursor{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,45,63,.08),transparent 60%);transform:translate(-50%,-50%);mix-blend-mode:screen}
 
@@ -416,11 +428,13 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .ncard .emoji{font-size:34px;top:16px;right:16px}
   .ncard .date{font-size:10px}
   /* servizi: 2 colonne */
-  .services{grid-template-columns:1fr 1fr;gap:10px}
-  .svc{padding:16px 14px;border-radius:14px}
-  .svc .ic{width:42px;height:42px;font-size:21px;border-radius:11px;margin-bottom:12px}
-  .svc h4{font-size:12.5px;line-height:1.25}
-  .svc p{font-size:13px;line-height:1.4}
+  .svc-photo{height:210px;border-radius:18px}
+  .svc-photo b{font-size:22px}.svc-photo span{font-size:14px}.svc-photo div{left:18px;right:18px;bottom:16px}
+  .svc{grid-template-columns:34px 1fr;column-gap:14px;padding:16px 0}
+  .svc .ic{font-size:24px}
+  .svc h4{font-size:14px;line-height:1.25}
+  .svc p{font-size:14px;line-height:1.4;margin-top:4px}
+  .svc::after{top:17px;font-size:10px}
   /* galleria */
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px;gap:10px}
   .ph{border-radius:12px}
@@ -563,7 +577,10 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <h2>Non solo <em>gioco</em></h2>
     <p>Tutto quello che serve per vivere lo sport in sala: bar, biliardo, maxi schermi, tablet con BetLab e ritiro pacchi.</p>
   </div>
-  <div class="services" id="svcGrid"></div>
+  <div class="svc-wrap">
+    <div class="svc-photo reveal"><div><b>Bar, biliardo<br>e maxi schermi</b><span>Via Borgo Palazzo 193 · aperti H24</span></div></div>
+    <div class="services" id="svcGrid"></div>
+  </div>
 </section>
 
 <!-- ============ FOTO SALA ============ -->
