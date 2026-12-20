@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Big4Play.live Bergamo · Sala Better Lottomatica · Via Borgo Palazzo 193</title>
-<meta name="description" content="Big4Play.live Bergamo, sala Better del Gruppo Lottomatica in Via Borgo Palazzo 193. Orari, giochi disponibili, servizi, news ed eventi in sala. Gioco riservato ai maggiori di 18 anni.">
+<meta name="description" content="Big4Play.live Bergamo, sala Better del Gruppo Lottomatica in Via Borgo Palazzo 193. Orari, giochi disponibili, servizi e foto della sala. Gioco riservato ai maggiori di 18 anni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -189,11 +189,17 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 
 /* Servizi */
 .svc-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;align-items:start}
-.svc-photo{position:sticky;top:110px;height:560px;border-radius:24px;overflow:hidden;background:url(foto/bar-schermi.webp) center/cover;box-shadow:0 40px 120px -40px rgba(227,0,27,.55)}
-.svc-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 35%,rgba(5,5,5,.92)),linear-gradient(90deg,rgba(227,0,27,.35),transparent 65%)}
-.svc-photo div{position:absolute;left:28px;right:28px;bottom:26px}
-.svc-photo b{display:block;font:900 34px/1.05 Orbitron;text-transform:uppercase}
-.svc-photo span{display:block;margin-top:10px;color:#ddd;font-size:17px}
+.svc-photo{position:sticky;top:110px;height:560px;border-radius:24px;overflow:hidden;background:#0b0b0b;box-shadow:0 40px 120px -40px rgba(227,0,27,.55)}
+.svc-photo .sp{position:absolute;inset:0;margin:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1s,transform 6s ease-out}
+.svc-photo .sp.on{opacity:1;transform:scale(1)}
+.svc-photo .sp::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 40%,rgba(5,5,5,.92)),linear-gradient(90deg,rgba(227,0,27,.3),transparent 65%)}
+.svc-photo figcaption{position:absolute;left:28px;right:28px;bottom:44px;opacity:0;transform:translateY(14px);transition:opacity .6s .3s,transform .6s .3s}
+.svc-photo .sp.on figcaption{opacity:1;transform:none}
+.svc-photo b{display:block;font:900 32px/1.05 Orbitron;text-transform:uppercase}
+.svc-photo span{display:block;margin-top:8px;color:#ddd;font-size:17px}
+.sp-dots{position:absolute;left:28px;right:28px;bottom:22px;display:flex;gap:6px;z-index:2}
+.sp-dots i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);cursor:pointer}
+.sp-dots i.on{background:var(--green2);box-shadow:0 0 10px var(--green2)}
 .services{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;counter-reset:svc}
 .svc{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 0 22px;border-top:1px solid var(--line);counter-increment:svc}
 .svc::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--green2);box-shadow:0 0 12px var(--green2);transition:width .5s}
@@ -429,7 +435,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .ncard .date{font-size:10px}
   /* servizi: 2 colonne */
   .svc-photo{height:210px;border-radius:18px}
-  .svc-photo b{font-size:22px}.svc-photo span{font-size:14px}.svc-photo div{left:18px;right:18px;bottom:16px}
+  .svc-photo{height:250px}.svc-photo b{font-size:21px}.svc-photo span{font-size:14px}.svc-photo figcaption{left:18px;right:18px;bottom:32px}.sp-dots{left:18px;right:18px;bottom:16px}
   .svc{grid-template-columns:34px 1fr;column-gap:14px;padding:16px 0}
   .svc .ic{font-size:24px}
   .svc h4{font-size:14px;line-height:1.25}
@@ -485,7 +491,6 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   <ul id="menu">
     <li><a href="#giochi">Giochi</a></li>
     <li><a href="#live">Live</a></li>
-    <li><a href="#news">News</a></li>
     <li><a href="#sala">La sala</a></li>
     <li><a href="#servizi">Servizi</a></li>
     <li><a href="#orari">Orari</a></li>
@@ -560,16 +565,6 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   </div>
 </section>
 
-<!-- ============ NEWS ============ -->
-<section id="news">
-  <div class="grid-bg"></div>
-  <div class="sec-head reveal">
-    <div class="kicker">NEWS & NOVITÀ</div>
-    <h2>Cosa <em>succede</em><br>in sala</h2>
-  </div>
-  <div class="news" id="newsGrid"></div>
-</section>
-
 <!-- ============ SERVIZI ============ -->
 <section id="servizi" style="background:var(--bg2)">
   <div class="sec-head reveal">
@@ -578,7 +573,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <p>Tutto quello che serve per vivere lo sport in sala: bar, biliardo, maxi schermi, tablet con BetLab e ritiro pacchi.</p>
   </div>
   <div class="svc-wrap">
-    <div class="svc-photo reveal"><div><b>Bar, biliardo<br>e maxi schermi</b><span>Via Borgo Palazzo 193 · aperti H24</span></div></div>
+    <div class="svc-photo reveal" id="svcPhoto"><figure class="sp on" style="background-image:url(foto/biliardo-2.webp)"><figcaption><b>Sala biliardo</b><span>Tavoli professionali in sala</span></figcaption></figure><figure class="sp" style="background-image:url(foto/biliardo.webp)"><figcaption><b>Biliardo</b><span>Sfida gli amici tra una partita e l'altra</span></figcaption></figure><figure class="sp" style="background-image:url(foto/bar-schermi.webp)"><figcaption><b>Bar e maxi schermi</b><span>Caffetteria, bevande e sport in diretta</span></figcaption></figure><figure class="sp" style="background-image:url(foto/slot.webp)"><figcaption><b>Area slot & VLT</b><span>Area separata, solo maggiorenni</span></figcaption></figure><figure class="sp" style="background-image:url(foto/slot-2.webp)"><figcaption><b>Area slot & VLT</b><span>Postazioni comode e climatizzate</span></figcaption></figure><figure class="sp" style="background-image:url(foto/slot-3.webp)"><figcaption><b>La sala</b><span>Via Borgo Palazzo 193 · aperti H24</span></figcaption></figure><div class="sp-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="services" id="svcGrid"></div>
   </div>
 </section>
@@ -672,8 +667,8 @@ const CONFIG = {
     {ico:"⚽",t:"Scommesse sportive",img:"foto/banco.webp",d:"Calcio, tennis, basket e oltre 600 eventi al giorno, prematch e live.",c1:"#e3001b",c2:"#ffffff",tag:"SPORT"},
     {ico:"📺",t:"Live betting",img:"foto/postazioni.webp",d:"Segui le partite sui maxi schermi e consulta le quote in tempo reale ai terminali.",c1:"#ffffff",c2:"#e3001b",tag:"LIVE"},
     {ico:"🏎️",t:"Virtuali",img:"foto/area-live.webp",d:"Calcio, ippica e levrieri virtuali, con eventi ogni pochi minuti.",c1:"#ff2d3f",c2:"#ffffff",tag:"H24"},
-    {ico:"🎰",t:"Area slot & VLT",d:"Area dedicata e separata, accessibile solo ai maggiorenni.",c1:"#e3001b",c2:"#8c0012",tag:"18+"},
-    {ico:"🎱",t:"Biliardo",d:"Tavoli da biliardo in sala: sfida gli amici tra una partita e l'altra.",c1:"#ffffff",c2:"#e3001b",tag:"IN SALA"},
+    {ico:"🎰",t:"Area slot & VLT",img:"foto/slot.webp",d:"Area dedicata e separata, accessibile solo ai maggiorenni.",c1:"#e3001b",c2:"#8c0012",tag:"18+"},
+    {ico:"🎱",t:"Biliardo",img:"foto/biliardo-2.webp",d:"Tavoli da biliardo in sala: sfida gli amici tra una partita e l'altra.",c1:"#ffffff",c2:"#e3001b",tag:"IN SALA"},
     {ico:"🐎",t:"Ippica",img:"foto/sala.webp",d:"Corse italiane e internazionali in diretta.",c1:"#ffffff",c2:"#ff2d3f",tag:"IPPICA"},
     {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
     {ico:"🎮",t:"EA Sports FC",d:"Tornei esports EA Sports FC sui nostri schermi. Presto le prime date.",c1:"#ffffff",c2:"#e3001b",tag:"COMING SOON",soon:true},
@@ -714,7 +709,11 @@ const CONFIG = {
     {src:"foto/banco.webp",t:"Banco Better",cls:""},
     {src:"foto/accoglienza.webp",t:"Accoglienza",cls:""},
     {src:"foto/bar-schermi.webp",t:"Bar e maxi schermi",cls:""},
-    {src:"foto/bancone.webp",t:"Bancone",cls:""}
+    {src:"foto/bancone.webp",t:"Bancone",cls:""},
+    {src:"foto/biliardo-2.webp",t:"Sala biliardo",cls:""},
+    {src:"foto/biliardo.webp",t:"Biliardo",cls:""},
+    {src:"foto/slot.webp",t:"Area slot & VLT",cls:""},
+    {src:"foto/slot-2.webp",t:"Area slot & VLT",cls:""}
   ],
   avvisi: [
     {cls:"",when:"24-26 DIC",t:"Orari natalizi",d:"Nei giorni di festa gli orari possono variare: chiedi in sala o controlla Instagram."},
@@ -731,9 +730,6 @@ $('#games').innerHTML = CONFIG.giochi.map((g,i)=>`
     <span class="gn">0${i+1}</span><span class="gi">${g.ico}</span>
     <span class="gt"><b>${g.t}</b><small>${g.d}</small></span><span class="tag">${g.tag}</span>
   </li>`).join('');
-$('#newsGrid').innerHTML = CONFIG.news.map(n=>`
-  <article class="ncard reveal ${n.big?'big':''} ${n.soon?'soon':''}"><div class="art ${n.art}"></div>${n.emoji?`<span class="emoji">${n.emoji}</span>`:''}
-  <span class="date">${n.date}</span><h3>${n.t}</h3><p>${n.d}</p></article>`).join('');
 $('#svcGrid').innerHTML = CONFIG.servizi.map(s=>{const link=(/BetLab/.test(s[1])&&CONFIG.betlabUrl)?`<a class="svc-link" href="${CONFIG.betlabUrl}" target="_blank" rel="noopener">Scopri BetLab →</a>`:'';return `<div class="svc reveal"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p>${link}</div>`}).join('');
 $('#gallery').innerHTML = CONFIG.foto.map(f=>`<figure class="ph reveal ${f.cls}"><img src="${f.src}" alt="${f.t} - Big4Play Bergamo" loading="lazy"><span>${f.t}</span></figure>`).join('');
 document.querySelectorAll('.ph').forEach(el=>el.onclick=()=>{$('#lightbox img').src=el.querySelector('img').src;$('#lightbox').classList.add('on')});
@@ -801,6 +797,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     st.style.transform=`perspective(1400px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;st.style.setProperty('--mx',x*100+'%');st.style.setProperty('--my',y*100+'%')});
   st.addEventListener('mouseleave',()=>st.style.transform='');
   show(0);next();})();
+/* slideshow foto servizi */
+(()=>{const sp=[...document.querySelectorAll('#svcPhoto .sp')],dots=[...document.querySelectorAll('#svcPhoto .sp-dots i')];let k=0,t;
+  const go=i=>{k=i;sp.forEach((e,j)=>e.classList.toggle('on',j===i));dots.forEach((e,j)=>e.classList.toggle('on',j===i))};
+  const loop=()=>{clearInterval(t);t=setInterval(()=>go((k+1)%sp.length),4500)};
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);loop()}));loop();})();
 document.querySelectorAll('.gcard').forEach(c=>{
   c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.transform=`rotateY(${(x-.5)*22}deg) rotateX(${(.5-y)*22}deg) scale(1.03)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
