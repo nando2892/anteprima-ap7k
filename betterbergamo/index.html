@@ -201,15 +201,15 @@ h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,
 .sp-dots i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);cursor:pointer}
 .sp-dots i.on{background:var(--green2);box-shadow:0 0 10px var(--green2)}
 .services{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;counter-reset:svc}
-.svc{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 0 22px;border-top:1px solid var(--line);counter-increment:svc}
+.svc{position:relative;cursor:pointer;display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 0 22px;border-top:1px solid var(--line);counter-increment:svc}
 .svc::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--green2);box-shadow:0 0 12px var(--green2);transition:width .5s}
-.svc:hover::before{width:100%}
+.svc:hover::before,.svc.on::before{width:100%}
 .svc::after{content:counter(svc,decimal-leading-zero);position:absolute;right:0;top:22px;font:700 12px Orbitron;color:#4a4a4a;letter-spacing:.1em;transition:color .3s}
-.svc:hover::after{color:var(--green2)}
+.svc:hover::after,.svc.on::after{color:var(--green2)}
 .svc .ic{grid-row:span 3;font-size:30px;line-height:1;padding-top:2px;filter:drop-shadow(0 0 14px rgba(227,0,27,.7));transition:transform .35s}
-.svc:hover .ic{transform:scale(1.15) rotate(-6deg)}
+.svc:hover .ic,.svc.on .ic{transform:scale(1.15) rotate(-6deg)}
 .svc h4{font:700 18px Orbitron;text-transform:uppercase;letter-spacing:.03em;padding-right:34px;transition:color .3s}
-.svc:hover h4{color:#ff2d3f}
+.svc:hover h4,.svc.on h4{color:#ff2d3f}
 .svc p{color:var(--muted);font-size:16px;margin-top:6px;line-height:1.45}
 .svc .svc-link{justify-self:start}
 
@@ -435,7 +435,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
   .ncard .date{font-size:10px}
   /* servizi: 2 colonne */
   .svc-photo{height:210px;border-radius:18px}
-  .svc-photo{height:250px}.svc-photo b{font-size:21px}.svc-photo span{font-size:14px}.svc-photo figcaption{left:18px;right:18px;bottom:32px}.sp-dots{left:18px;right:18px;bottom:16px}
+  .svc-photo{position:sticky;top:60px;z-index:3;height:220px}.svc-photo b{font-size:21px}.svc-photo span{font-size:14px}.svc-photo figcaption{left:18px;right:18px;bottom:32px}.sp-dots{left:18px;right:18px;bottom:16px}
   .svc{grid-template-columns:34px 1fr;column-gap:14px;padding:16px 0}
   .svc .ic{font-size:24px}
   .svc h4{font-size:14px;line-height:1.25}
@@ -573,7 +573,7 @@ footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted)
     <p>Tutto quello che serve per vivere lo sport in sala: bar, biliardo, maxi schermi, tablet con BetLab e ritiro pacchi.</p>
   </div>
   <div class="svc-wrap">
-    <div class="svc-photo reveal" id="svcPhoto"><figure class="sp on" style="background-image:url(foto/biliardo-2.webp)"><figcaption><b>Sala biliardo</b><span>Tavoli professionali in sala</span></figcaption></figure><figure class="sp" style="background-image:url(foto/biliardo.webp)"><figcaption><b>Biliardo</b><span>Sfida gli amici tra una partita e l'altra</span></figcaption></figure><figure class="sp" style="background-image:url(foto/bar-schermi.webp)"><figcaption><b>Bar e maxi schermi</b><span>Caffetteria, bevande e sport in diretta</span></figcaption></figure><figure class="sp" style="background-image:url(foto/slot.webp)"><figcaption><b>Area slot & VLT</b><span>Area separata, solo maggiorenni</span></figcaption></figure><figure class="sp" style="background-image:url(foto/slot-2.webp)"><figcaption><b>Area slot & VLT</b><span>Postazioni comode e climatizzate</span></figcaption></figure><figure class="sp" style="background-image:url(foto/slot-3.webp)"><figcaption><b>La sala</b><span>Via Borgo Palazzo 193 · aperti H24</span></figcaption></figure><div class="sp-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="svc-photo reveal" id="svcPhoto"></div>
     <div class="services" id="svcGrid"></div>
   </div>
 </section>
@@ -682,18 +682,18 @@ const CONFIG = {
     {art:"art5",emoji:"🤝",date:"SEMPRE",t:"Gioco responsabile",d:"Il nostro staff è formato per aiutarti a giocare in modo consapevole."}
   ],
   servizi: [
-    ["📺","Maxi schermi","Sport in diretta su tutti gli schermi della sala."],
-    ["📶","Wi-Fi gratuito","Connessione veloce per tutti i clienti."],
-    ["❄️","Sala climatizzata","Ambiente confortevole tutto l'anno."],
-    ["🍸","Bar","Bar interno con caffetteria, bevande e tavolini per guardare le partite."],
-    ["🛋️","Area relax","Salotti in pelle per sedersi e seguire lo sport sugli schermi."],
-    ["💳","Ricarica conto gioco","Ricarica il tuo conto gioco online direttamente in sala."],
-    ["🧾","Pagamenti","Pagamento bollette e servizi (se attivo)."],
-    ["🎱","Biliardo","Tavoli da biliardo in sala per sfidare gli amici."],
-    ["📊","BetLab sui tablet","Tablet in sala con BetLab: statistiche, risultati e analisi delle partite a portata di mano."],
-    ["📦","Ritiro pacchi","Punto di ritiro pacchi: fatti spedire qui i tuoi acquisti online e ritirali quando vuoi."],
-    ["♿","Accessibilità","Ingresso accessibile."],
-    ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento."]
+    ["📺","Maxi schermi","Sport in diretta su tutti gli schermi della sala.","foto/postazioni.webp"],
+    ["📶","Wi-Fi gratuito","Connessione veloce per tutti i clienti.","foto/sala-tavoli.webp"],
+    ["❄️","Sala climatizzata","Ambiente confortevole tutto l'anno.","foto/sala.webp"],
+    ["🍸","Bar","Bar interno con caffetteria, bevande e tavolini per guardare le partite.","foto/bar.webp"],
+    ["🛋️","Area relax","Salotti in pelle per sedersi e seguire lo sport sugli schermi.","foto/relax.webp"],
+    ["💳","Ricarica conto gioco","Ricarica il tuo conto gioco online direttamente in sala.","foto/banco.webp"],
+    ["🧾","Pagamenti","Pagamento bollette e servizi (se attivo).","foto/accoglienza.webp"],
+    ["🎱","Biliardo","Tavoli da biliardo in sala per sfidare gli amici.","foto/biliardo-2.webp"],
+    ["📊","BetLab sui tablet","Tablet in sala con BetLab: statistiche, risultati e analisi delle partite a portata di mano.","foto/area-live.webp"],
+    ["📦","Ritiro pacchi","Punto di ritiro pacchi: fatti spedire qui i tuoi acquisti online e ritirali quando vuoi.","foto/bancone.webp"],
+    ["♿","Accessibilità","Ingresso accessibile.","foto/ingresso.webp"],
+    ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento.","foto/accoglienza.webp"]
   ],
   // Link ufficiale BetLab (lascia vuoto per nasconderlo)
   betlabUrl: "https://app.betlabhubapp.digital",
@@ -730,7 +730,7 @@ $('#games').innerHTML = CONFIG.giochi.map((g,i)=>`
     <span class="gn">0${i+1}</span><span class="gi">${g.ico}</span>
     <span class="gt"><b>${g.t}</b><small>${g.d}</small></span><span class="tag">${g.tag}</span>
   </li>`).join('');
-$('#svcGrid').innerHTML = CONFIG.servizi.map(s=>{const link=(/BetLab/.test(s[1])&&CONFIG.betlabUrl)?`<a class="svc-link" href="${CONFIG.betlabUrl}" target="_blank" rel="noopener">Scopri BetLab →</a>`:'';return `<div class="svc reveal"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p>${link}</div>`}).join('');
+$('#svcGrid').innerHTML = CONFIG.servizi.map((s,i)=>{const link=(/BetLab/.test(s[1])&&CONFIG.betlabUrl)?`<a class="svc-link" href="${CONFIG.betlabUrl}" target="_blank" rel="noopener">Scopri BetLab →</a>`:'';return `<div class="svc reveal" data-i="${i}"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p>${link}</div>`}).join('');
 $('#gallery').innerHTML = CONFIG.foto.map(f=>`<figure class="ph reveal ${f.cls}"><img src="${f.src}" alt="${f.t} - Big4Play Bergamo" loading="lazy"><span>${f.t}</span></figure>`).join('');
 document.querySelectorAll('.ph').forEach(el=>el.onclick=()=>{$('#lightbox img').src=el.querySelector('img').src;$('#lightbox').classList.add('on')});
 $('#lightbox').onclick=()=>$('#lightbox').classList.remove('on');
@@ -797,11 +797,17 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     st.style.transform=`perspective(1400px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;st.style.setProperty('--mx',x*100+'%');st.style.setProperty('--my',y*100+'%')});
   st.addEventListener('mouseleave',()=>st.style.transform='');
   show(0);next();})();
-/* slideshow foto servizi */
-(()=>{const sp=[...document.querySelectorAll('#svcPhoto .sp')],dots=[...document.querySelectorAll('#svcPhoto .sp-dots i')];let k=0,t;
-  const go=i=>{k=i;sp.forEach((e,j)=>e.classList.toggle('on',j===i));dots.forEach((e,j)=>e.classList.toggle('on',j===i))};
-  const loop=()=>{clearInterval(t);t=setInterval(()=>go((k+1)%sp.length),4500)};
-  dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);loop()}));loop();})();
+/* foto servizi: ogni servizio mostra la sua foto */
+(()=>{const box=$('#svcPhoto'),S=CONFIG.servizi,items=[...document.querySelectorAll('.svc')];
+  box.innerHTML=S.map(x=>`<figure class="sp" style="background-image:url(${x[3]||'foto/sala.webp'})"><figcaption><b>${x[0]} ${x[1]}</b><span>${x[2]}</span></figcaption></figure>`).join('')+'<div class="sp-dots">'+S.map(()=>'<i></i>').join('')+'</div>';
+  const sp=[...box.querySelectorAll('.sp')],dots=[...box.querySelectorAll('.sp-dots i')];let k=-1,t,hold=false;
+  const go=i=>{if(i===k)return;k=i;[sp,dots,items].forEach(L=>L.forEach((e,j)=>e.classList.toggle('on',j===i)))};
+  const mob=()=>innerWidth<=760;
+  const loop=()=>{clearInterval(t);t=setInterval(()=>{if(!hold&&!mob())go((k+1)%S.length)},4000)};
+  items.forEach((el,i)=>{el.addEventListener('mouseenter',()=>{hold=true;go(i)});el.addEventListener('mouseleave',()=>{hold=false;loop()});el.addEventListener('click',()=>go(i))});
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);loop()}));
+  addEventListener('scroll',()=>{if(!mob())return;const y=box.getBoundingClientRect().bottom+40;let best=-1;items.forEach((el,i)=>{if(el.getBoundingClientRect().top<y)best=i});if(best>=0)go(best)},{passive:true});
+  go(0);loop();})();
 document.querySelectorAll('.gcard').forEach(c=>{
   c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.transform=`rotateY(${(x-.5)*22}deg) rotateX(${(.5-y)*22}deg) scale(1.03)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
