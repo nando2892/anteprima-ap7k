@@ -1,6 +1,16 @@
 {
-  "checkedAt": "2026-12-30T07:33:50Z",
+  "checkedAt": "2026-12-31T07:34:19Z",
   "items": [
+    {
+      "id": "2026-12-31-open-cup-2",
+      "date": "2026-12-31",
+      "comp": "FC Pro Open Cup",
+      "top": true,
+      "title": "Open Cup 2: i playoff il 2 e 3 gennaio",
+      "body": "Si gioca in dieci regioni: sabato la fase svizzera, domenica l’eliminazione diretta. In Europa il vincitore prende 400 punti e 6.500 dollari. I punti delle tre Cup si sommano e i migliori di ogni regione vanno ai Play-In per il Mondiale.",
+      "source": "Liquipedia",
+      "url": "https://liquipedia.net/easportsfc/FC_Pro_27/Open/Cups"
+    },
     {
       "id": "2026-12-23-eseriea-danipitbull",
       "date": "2026-12-23",
@@ -25,7 +35,7 @@
       "id": "2026-12-20-vbl-showdown-3",
       "date": "2026-12-20",
       "comp": "VBL Club Championship",
-      "top": true,
+      "top": false,
       "title": "Il Lipsia vince lo Showdown di Dresda",
       "body": "In finale RB Leipzig batte il Friburgo di Brice. È il secondo Showdown vinto in questa stagione. In classifica generale Lipsia e Paderborn sono appaiate in testa con 63 punti. Il prossimo Showdown si chiude a Colonia il 22 gennaio.",
       "source": "Bundesliga",
